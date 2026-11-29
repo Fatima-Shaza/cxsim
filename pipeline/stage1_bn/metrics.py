@@ -48,10 +48,10 @@ def score(y, p, p_ref=None) -> dict:
     y = np.asarray(y, float)
     p = np.clip(np.asarray(p, float), CLIP, 1 - CLIP)
     if len(y) == 0:
-        return {"n": 0}
+        return {"n_eval": 0}
     slope, icpt = calibration_slope_intercept(y, p)
     out = {
-        "n": int(len(y)),
+        "n_eval": int(len(y)),
         "prevalence": float(y.mean()),
         "mean_p": float(p.mean()),
         "bias": float(p.mean() - y.mean()),
