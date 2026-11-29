@@ -1,0 +1,4854 @@
+{
+  "tool": "Tetrad causal-cmd 7.6.8 DagToPag (complete rule set, tier knowledge)",
+  "jar_sha1": "a57e467ce03dd5f1e7ac63b4a1d690246801c02e",
+  "pag": "tiered",
+  "total_mark_differences": 499,
+  "configs": [
+    {
+      "config": "MCAR-surv0-hb1-hrd",
+      "n_edges": 33,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Response - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age o-> Treatment",
+        "Age o-> Response",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-> FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype --> Response",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration --> Response",
+        "Histology o-o PIK3CA",
+        "Histology o-> FIGO_Stage",
+        "Histology o-> Treatment",
+        "Histology o-> Response",
+        "PIK3CA o-> Response",
+        "BRCA1_2 o-> HRD_Score",
+        "ATM o-> HRD_Score",
+        "RAD51C o-> HRD_Score",
+        "PALB2 o-> HRD_Score",
+        "HRD_Score --> Treatment",
+        "HRD_Score --> Response",
+        "Hemoglobin o-> FIGO_Stage",
+        "Hemoglobin o-> Treatment",
+        "Hemoglobin o-> Response",
+        "FIGO_Stage o-> Treatment",
+        "FIGO_Stage --> Response",
+        "Panel_Ordered o-> Treatment",
+        "Panel_Ordered o-> Response",
+        "Treatment --> Response"
+      ]
+    },
+    {
+      "config": "MCAR-surv0-hb1-hrd_or_gene",
+      "n_edges": 37,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age o-> Treatment",
+        "Age o-> Response",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-> FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype o-> Response",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration o-> Response",
+        "Histology o-o PIK3CA",
+        "Histology o-> FIGO_Stage",
+        "Histology o-> Treatment",
+        "Histology o-> Response",
+        "PIK3CA o-> Response",
+        "BRCA1_2 o-> HRD_Score",
+        "BRCA1_2 o-> Response",
+        "ATM o-> HRD_Score",
+        "ATM o-> Response",
+        "RAD51C o-> HRD_Score",
+        "RAD51C o-> Response",
+        "PALB2 o-> HRD_Score",
+        "PALB2 o-> Response",
+        "HRD_Score --> Treatment",
+        "HRD_Score o-> Response",
+        "Hemoglobin o-> FIGO_Stage",
+        "Hemoglobin o-> Treatment",
+        "Hemoglobin o-> Response",
+        "FIGO_Stage o-> Treatment",
+        "FIGO_Stage o-> Response",
+        "Panel_Ordered o-> Treatment",
+        "Panel_Ordered o-> Response",
+        "Treatment o-> Response"
+      ]
+    },
+    {
+      "config": "MCAR-surv0-hb0-hrd",
+      "n_edges": 30,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Treatment - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age o-> Treatment",
+        "Age o-> Response",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-o FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype --> Response",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration --> Response",
+        "Histology o-o PIK3CA",
+        "Histology o-o FIGO_Stage",
+        "Histology --> Treatment",
+        "Histology --> Response",
+        "PIK3CA o-> Response",
+        "BRCA1_2 o-> HRD_Score",
+        "ATM o-> HRD_Score",
+        "RAD51C o-> HRD_Score",
+        "PALB2 o-> HRD_Score",
+        "HRD_Score --> Treatment",
+        "HRD_Score --> Response",
+        "FIGO_Stage o-> Treatment",
+        "FIGO_Stage o-> Response",
+        "Panel_Ordered o-> Treatment",
+        "Panel_Ordered o-> Response",
+        "Treatment --> Response"
+      ]
+    },
+    {
+      "config": "MCAR-surv0-hb0-hrd_or_gene",
+      "n_edges": 34,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Treatment - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age o-> Treatment",
+        "Age o-> Response",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-o FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype o-> Response",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration o-> Response",
+        "Histology o-o PIK3CA",
+        "Histology o-o FIGO_Stage",
+        "Histology --> Treatment",
+        "Histology o-> Response",
+        "PIK3CA o-> Response",
+        "BRCA1_2 o-> HRD_Score",
+        "BRCA1_2 o-> Response",
+        "ATM o-> HRD_Score",
+        "ATM o-> Response",
+        "RAD51C o-> HRD_Score",
+        "RAD51C o-> Response",
+        "PALB2 o-> HRD_Score",
+        "PALB2 o-> Response",
+        "HRD_Score --> Treatment",
+        "HRD_Score o-> Response",
+        "FIGO_Stage o-> Treatment",
+        "FIGO_Stage o-> Response",
+        "Panel_Ordered o-> Treatment",
+        "Panel_Ordered o-> Response",
+        "Treatment o-> Response"
+      ]
+    },
+    {
+      "config": "MCAR-surv1-hb1-hrd",
+      "n_edges": 58,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Response - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Time_to_Relapse - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Time_to_Relapse - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Event - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Event - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age o-> Treatment",
+        "Age o-> Response",
+        "Age o-> Time_to_Relapse",
+        "Age o-> Event",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "Diagnosis_Year o-> Time_to_Relapse",
+        "Diagnosis_Year o-> Event",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-> FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype --> Response",
+        "HPV_Genotype --> Time_to_Relapse",
+        "HPV_Genotype --> Event",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration --> Response",
+        "HPV_Integration --> Time_to_Relapse",
+        "HPV_Integration --> Event",
+        "Histology o-o PIK3CA",
+        "Histology o-> FIGO_Stage",
+        "Histology o-> Treatment",
+        "Histology o-> Response",
+        "Histology --> Time_to_Relapse",
+        "Histology --> Event",
+        "PIK3CA o-> Response",
+        "PIK3CA o-> Time_to_Relapse",
+        "PIK3CA o-> Event",
+        "BRCA1_2 o-> HRD_Score",
+        "ATM o-> HRD_Score",
+        "RAD51C o-> HRD_Score",
+        "PALB2 o-> HRD_Score",
+        "HRD_Score --> Treatment",
+        "HRD_Score --> Response",
+        "HRD_Score --> Time_to_Relapse",
+        "HRD_Score --> Event",
+        "Hemoglobin o-> FIGO_Stage",
+        "Hemoglobin o-> Treatment",
+        "Hemoglobin o-> Response",
+        "Hemoglobin o-> Time_to_Relapse",
+        "Hemoglobin o-> Event",
+        "FIGO_Stage o-> Treatment",
+        "FIGO_Stage --> Response",
+        "FIGO_Stage o-> Time_to_Relapse",
+        "FIGO_Stage o-> Event",
+        "Panel_Ordered o-> Treatment",
+        "Panel_Ordered o-> Response",
+        "Panel_Ordered o-> Time_to_Relapse",
+        "Panel_Ordered o-> Event",
+        "Treatment --> Response",
+        "Treatment --> Time_to_Relapse",
+        "Treatment --> Event",
+        "Response o-o Time_to_Relapse",
+        "Response o-o Event",
+        "Time_to_Relapse o-o Event"
+      ]
+    },
+    {
+      "config": "MCAR-surv1-hb1-hrd_or_gene",
+      "n_edges": 70,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age o-> Treatment",
+        "Age o-> Response",
+        "Age o-> Time_to_Relapse",
+        "Age o-> Event",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "Diagnosis_Year o-> Time_to_Relapse",
+        "Diagnosis_Year o-> Event",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-> FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype o-> Response",
+        "HPV_Genotype o-> Time_to_Relapse",
+        "HPV_Genotype o-> Event",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration o-> Response",
+        "HPV_Integration o-> Time_to_Relapse",
+        "HPV_Integration o-> Event",
+        "Histology o-o PIK3CA",
+        "Histology o-> FIGO_Stage",
+        "Histology o-> Treatment",
+        "Histology o-> Response",
+        "Histology o-> Time_to_Relapse",
+        "Histology o-> Event",
+        "PIK3CA o-> Response",
+        "PIK3CA o-> Time_to_Relapse",
+        "PIK3CA o-> Event",
+        "BRCA1_2 o-> HRD_Score",
+        "BRCA1_2 o-> Response",
+        "BRCA1_2 o-> Time_to_Relapse",
+        "BRCA1_2 o-> Event",
+        "ATM o-> HRD_Score",
+        "ATM o-> Response",
+        "ATM o-> Time_to_Relapse",
+        "ATM o-> Event",
+        "RAD51C o-> HRD_Score",
+        "RAD51C o-> Response",
+        "RAD51C o-> Time_to_Relapse",
+        "RAD51C o-> Event",
+        "PALB2 o-> HRD_Score",
+        "PALB2 o-> Response",
+        "PALB2 o-> Time_to_Relapse",
+        "PALB2 o-> Event",
+        "HRD_Score --> Treatment",
+        "HRD_Score o-> Response",
+        "HRD_Score o-> Time_to_Relapse",
+        "HRD_Score o-> Event",
+        "Hemoglobin o-> FIGO_Stage",
+        "Hemoglobin o-> Treatment",
+        "Hemoglobin o-> Response",
+        "Hemoglobin o-> Time_to_Relapse",
+        "Hemoglobin o-> Event",
+        "FIGO_Stage o-> Treatment",
+        "FIGO_Stage o-> Response",
+        "FIGO_Stage o-> Time_to_Relapse",
+        "FIGO_Stage o-> Event",
+        "Panel_Ordered o-> Treatment",
+        "Panel_Ordered o-> Response",
+        "Panel_Ordered o-> Time_to_Relapse",
+        "Panel_Ordered o-> Event",
+        "Treatment o-> Response",
+        "Treatment o-> Time_to_Relapse",
+        "Treatment o-> Event",
+        "Response o-o Time_to_Relapse",
+        "Response o-o Event",
+        "Time_to_Relapse o-o Event"
+      ]
+    },
+    {
+      "config": "MCAR-surv1-hb0-hrd",
+      "n_edges": 53,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Treatment - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Time_to_Relapse - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Time_to_Relapse - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Event - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Event - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age o-> Treatment",
+        "Age o-> Response",
+        "Age o-> Time_to_Relapse",
+        "Age o-> Event",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "Diagnosis_Year o-> Time_to_Relapse",
+        "Diagnosis_Year o-> Event",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-o FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype --> Response",
+        "HPV_Genotype --> Time_to_Relapse",
+        "HPV_Genotype --> Event",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration --> Response",
+        "HPV_Integration --> Time_to_Relapse",
+        "HPV_Integration --> Event",
+        "Histology o-o PIK3CA",
+        "Histology o-o FIGO_Stage",
+        "Histology --> Treatment",
+        "Histology --> Response",
+        "Histology --> Time_to_Relapse",
+        "Histology --> Event",
+        "PIK3CA o-> Response",
+        "PIK3CA o-> Time_to_Relapse",
+        "PIK3CA o-> Event",
+        "BRCA1_2 o-> HRD_Score",
+        "ATM o-> HRD_Score",
+        "RAD51C o-> HRD_Score",
+        "PALB2 o-> HRD_Score",
+        "HRD_Score --> Treatment",
+        "HRD_Score --> Response",
+        "HRD_Score --> Time_to_Relapse",
+        "HRD_Score --> Event",
+        "FIGO_Stage o-> Treatment",
+        "FIGO_Stage o-> Response",
+        "FIGO_Stage o-> Time_to_Relapse",
+        "FIGO_Stage o-> Event",
+        "Panel_Ordered o-> Treatment",
+        "Panel_Ordered o-> Response",
+        "Panel_Ordered o-> Time_to_Relapse",
+        "Panel_Ordered o-> Event",
+        "Treatment --> Response",
+        "Treatment --> Time_to_Relapse",
+        "Treatment --> Event",
+        "Response o-o Time_to_Relapse",
+        "Response o-o Event",
+        "Time_to_Relapse o-o Event"
+      ]
+    },
+    {
+      "config": "MCAR-surv1-hb0-hrd_or_gene",
+      "n_edges": 65,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Treatment - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age o-> Treatment",
+        "Age o-> Response",
+        "Age o-> Time_to_Relapse",
+        "Age o-> Event",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "Diagnosis_Year o-> Time_to_Relapse",
+        "Diagnosis_Year o-> Event",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-o FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype o-> Response",
+        "HPV_Genotype o-> Time_to_Relapse",
+        "HPV_Genotype o-> Event",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration o-> Response",
+        "HPV_Integration o-> Time_to_Relapse",
+        "HPV_Integration o-> Event",
+        "Histology o-o PIK3CA",
+        "Histology o-o FIGO_Stage",
+        "Histology --> Treatment",
+        "Histology o-> Response",
+        "Histology o-> Time_to_Relapse",
+        "Histology o-> Event",
+        "PIK3CA o-> Response",
+        "PIK3CA o-> Time_to_Relapse",
+        "PIK3CA o-> Event",
+        "BRCA1_2 o-> HRD_Score",
+        "BRCA1_2 o-> Response",
+        "BRCA1_2 o-> Time_to_Relapse",
+        "BRCA1_2 o-> Event",
+        "ATM o-> HRD_Score",
+        "ATM o-> Response",
+        "ATM o-> Time_to_Relapse",
+        "ATM o-> Event",
+        "RAD51C o-> HRD_Score",
+        "RAD51C o-> Response",
+        "RAD51C o-> Time_to_Relapse",
+        "RAD51C o-> Event",
+        "PALB2 o-> HRD_Score",
+        "PALB2 o-> Response",
+        "PALB2 o-> Time_to_Relapse",
+        "PALB2 o-> Event",
+        "HRD_Score --> Treatment",
+        "HRD_Score o-> Response",
+        "HRD_Score o-> Time_to_Relapse",
+        "HRD_Score o-> Event",
+        "FIGO_Stage o-> Treatment",
+        "FIGO_Stage o-> Response",
+        "FIGO_Stage o-> Time_to_Relapse",
+        "FIGO_Stage o-> Event",
+        "Panel_Ordered o-> Treatment",
+        "Panel_Ordered o-> Response",
+        "Panel_Ordered o-> Time_to_Relapse",
+        "Panel_Ordered o-> Event",
+        "Treatment o-> Response",
+        "Treatment o-> Time_to_Relapse",
+        "Treatment o-> Event",
+        "Response o-o Time_to_Relapse",
+        "Response o-o Event",
+        "Time_to_Relapse o-o Event"
+      ]
+    },
+    {
+      "config": "MAR-surv0-hb1-hrd",
+      "n_edges": 36,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Response - Age",
+          "mark_at": "Age",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Panel_Ordered",
+          "mark_at": "Panel_Ordered",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age --> Panel_Ordered",
+        "Age o-> Treatment",
+        "Age --> Response",
+        "Diagnosis_Year o-> Panel_Ordered",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-> FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype --> Response",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration --> Response",
+        "Histology o-o PIK3CA",
+        "Histology o-> FIGO_Stage",
+        "Histology o-> Treatment",
+        "Histology --> Response",
+        "PIK3CA o-> Response",
+        "BRCA1_2 o-> HRD_Score",
+        "ATM o-> HRD_Score",
+        "RAD51C o-> HRD_Score",
+        "PALB2 o-> HRD_Score",
+        "HRD_Score --> Treatment",
+        "HRD_Score --> Response",
+        "Hemoglobin o-> FIGO_Stage",
+        "Hemoglobin o-> Treatment",
+        "Hemoglobin o-> Response",
+        "FIGO_Stage --> Panel_Ordered",
+        "FIGO_Stage o-> Treatment",
+        "FIGO_Stage --> Response",
+        "Panel_Ordered o-> Treatment",
+        "Panel_Ordered --> Response",
+        "Treatment --> Response"
+      ]
+    },
+    {
+      "config": "MAR-surv0-hb1-hrd_or_gene",
+      "n_edges": 40,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age --> Panel_Ordered",
+        "Age o-> Treatment",
+        "Age o-> Response",
+        "Diagnosis_Year o-> Panel_Ordered",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-> FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype o-> Response",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration o-> Response",
+        "Histology o-o PIK3CA",
+        "Histology o-> FIGO_Stage",
+        "Histology o-> Treatment",
+        "Histology o-> Response",
+        "PIK3CA o-> Response",
+        "BRCA1_2 o-> HRD_Score",
+        "BRCA1_2 o-> Response",
+        "ATM o-> HRD_Score",
+        "ATM o-> Response",
+        "RAD51C o-> HRD_Score",
+        "RAD51C o-> Response",
+        "PALB2 o-> HRD_Score",
+        "PALB2 o-> Response",
+        "HRD_Score --> Treatment",
+        "HRD_Score o-> Response",
+        "Hemoglobin o-> FIGO_Stage",
+        "Hemoglobin o-> Treatment",
+        "Hemoglobin o-> Response",
+        "FIGO_Stage --> Panel_Ordered",
+        "FIGO_Stage o-> Treatment",
+        "FIGO_Stage o-> Response",
+        "Panel_Ordered o-> Treatment",
+        "Panel_Ordered o-> Response",
+        "Treatment o-> Response"
+      ]
+    },
+    {
+      "config": "MAR-surv0-hb0-hrd",
+      "n_edges": 33,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Treatment - Age",
+          "mark_at": "Age",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Treatment - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Treatment - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Treatment - Panel_Ordered",
+          "mark_at": "Panel_Ordered",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Age",
+          "mark_at": "Age",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Panel_Ordered",
+          "mark_at": "Panel_Ordered",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age --> Panel_Ordered",
+        "Age --> Treatment",
+        "Age --> Response",
+        "Diagnosis_Year o-> Panel_Ordered",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-o FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype --> Response",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration --> Response",
+        "Histology o-o PIK3CA",
+        "Histology o-o FIGO_Stage",
+        "Histology --> Treatment",
+        "Histology --> Response",
+        "PIK3CA o-> Response",
+        "BRCA1_2 o-> HRD_Score",
+        "ATM o-> HRD_Score",
+        "RAD51C o-> HRD_Score",
+        "PALB2 o-> HRD_Score",
+        "HRD_Score --> Treatment",
+        "HRD_Score --> Response",
+        "FIGO_Stage --> Panel_Ordered",
+        "FIGO_Stage --> Treatment",
+        "FIGO_Stage --> Response",
+        "Panel_Ordered --> Treatment",
+        "Panel_Ordered --> Response",
+        "Treatment --> Response"
+      ]
+    },
+    {
+      "config": "MAR-surv0-hb0-hrd_or_gene",
+      "n_edges": 37,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Treatment - Age",
+          "mark_at": "Age",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Treatment - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Treatment - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Treatment - Panel_Ordered",
+          "mark_at": "Panel_Ordered",
+          "cxsim": 3,
+          "tetrad": 1
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age --> Panel_Ordered",
+        "Age --> Treatment",
+        "Age o-> Response",
+        "Diagnosis_Year o-> Panel_Ordered",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-o FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype o-> Response",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration o-> Response",
+        "Histology o-o PIK3CA",
+        "Histology o-o FIGO_Stage",
+        "Histology --> Treatment",
+        "Histology o-> Response",
+        "PIK3CA o-> Response",
+        "BRCA1_2 o-> HRD_Score",
+        "BRCA1_2 o-> Response",
+        "ATM o-> HRD_Score",
+        "ATM o-> Response",
+        "RAD51C o-> HRD_Score",
+        "RAD51C o-> Response",
+        "PALB2 o-> HRD_Score",
+        "PALB2 o-> Response",
+        "HRD_Score --> Treatment",
+        "HRD_Score o-> Response",
+        "FIGO_Stage --> Panel_Ordered",
+        "FIGO_Stage --> Treatment",
+        "FIGO_Stage o-> Response",
+        "Panel_Ordered --> Treatment",
+        "Panel_Ordered o-> Response",
+        "Treatment o-> Response"
+      ]
+    },
+    {
+      "config": "MAR-surv1-hb1-hrd",
+      "n_edges": 61,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Response - Age",
+          "mark_at": "Age",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Panel_Ordered",
+          "mark_at": "Panel_Ordered",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Time_to_Relapse - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Time_to_Relapse - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Event - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Event - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age --> Panel_Ordered",
+        "Age o-> Treatment",
+        "Age --> Response",
+        "Age o-> Time_to_Relapse",
+        "Age o-> Event",
+        "Diagnosis_Year o-> Panel_Ordered",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "Diagnosis_Year o-> Time_to_Relapse",
+        "Diagnosis_Year o-> Event",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-> FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype --> Response",
+        "HPV_Genotype --> Time_to_Relapse",
+        "HPV_Genotype --> Event",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration --> Response",
+        "HPV_Integration --> Time_to_Relapse",
+        "HPV_Integration --> Event",
+        "Histology o-o PIK3CA",
+        "Histology o-> FIGO_Stage",
+        "Histology o-> Treatment",
+        "Histology --> Response",
+        "Histology --> Time_to_Relapse",
+        "Histology --> Event",
+        "PIK3CA o-> Response",
+        "PIK3CA o-> Time_to_Relapse",
+        "PIK3CA o-> Event",
+        "BRCA1_2 o-> HRD_Score",
+        "ATM o-> HRD_Score",
+        "RAD51C o-> HRD_Score",
+        "PALB2 o-> HRD_Score",
+        "HRD_Score --> Treatment",
+        "HRD_Score --> Response",
+        "HRD_Score --> Time_to_Relapse",
+        "HRD_Score --> Event",
+        "Hemoglobin o-> FIGO_Stage",
+        "Hemoglobin o-> Treatment",
+        "Hemoglobin o-> Response",
+        "Hemoglobin o-> Time_to_Relapse",
+        "Hemoglobin o-> Event",
+        "FIGO_Stage --> Panel_Ordered",
+        "FIGO_Stage o-> Treatment",
+        "FIGO_Stage --> Response",
+        "FIGO_Stage o-> Time_to_Relapse",
+        "FIGO_Stage o-> Event",
+        "Panel_Ordered o-> Treatment",
+        "Panel_Ordered --> Response",
+        "Panel_Ordered o-> Time_to_Relapse",
+        "Panel_Ordered o-> Event",
+        "Treatment --> Response",
+        "Treatment --> Time_to_Relapse",
+        "Treatment --> Event",
+        "Response o-o Time_to_Relapse",
+        "Response o-o Event",
+        "Time_to_Relapse o-o Event"
+      ]
+    },
+    {
+      "config": "MAR-surv1-hb1-hrd_or_gene",
+      "n_edges": 73,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age --> Panel_Ordered",
+        "Age o-> Treatment",
+        "Age o-> Response",
+        "Age o-> Time_to_Relapse",
+        "Age o-> Event",
+        "Diagnosis_Year o-> Panel_Ordered",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "Diagnosis_Year o-> Time_to_Relapse",
+        "Diagnosis_Year o-> Event",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-> FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype o-> Response",
+        "HPV_Genotype o-> Time_to_Relapse",
+        "HPV_Genotype o-> Event",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration o-> Response",
+        "HPV_Integration o-> Time_to_Relapse",
+        "HPV_Integration o-> Event",
+        "Histology o-o PIK3CA",
+        "Histology o-> FIGO_Stage",
+        "Histology o-> Treatment",
+        "Histology o-> Response",
+        "Histology o-> Time_to_Relapse",
+        "Histology o-> Event",
+        "PIK3CA o-> Response",
+        "PIK3CA o-> Time_to_Relapse",
+        "PIK3CA o-> Event",
+        "BRCA1_2 o-> HRD_Score",
+        "BRCA1_2 o-> Response",
+        "BRCA1_2 o-> Time_to_Relapse",
+        "BRCA1_2 o-> Event",
+        "ATM o-> HRD_Score",
+        "ATM o-> Response",
+        "ATM o-> Time_to_Relapse",
+        "ATM o-> Event",
+        "RAD51C o-> HRD_Score",
+        "RAD51C o-> Response",
+        "RAD51C o-> Time_to_Relapse",
+        "RAD51C o-> Event",
+        "PALB2 o-> HRD_Score",
+        "PALB2 o-> Response",
+        "PALB2 o-> Time_to_Relapse",
+        "PALB2 o-> Event",
+        "HRD_Score --> Treatment",
+        "HRD_Score o-> Response",
+        "HRD_Score o-> Time_to_Relapse",
+        "HRD_Score o-> Event",
+        "Hemoglobin o-> FIGO_Stage",
+        "Hemoglobin o-> Treatment",
+        "Hemoglobin o-> Response",
+        "Hemoglobin o-> Time_to_Relapse",
+        "Hemoglobin o-> Event",
+        "FIGO_Stage --> Panel_Ordered",
+        "FIGO_Stage o-> Treatment",
+        "FIGO_Stage o-> Response",
+        "FIGO_Stage o-> Time_to_Relapse",
+        "FIGO_Stage o-> Event",
+        "Panel_Ordered o-> Treatment",
+        "Panel_Ordered o-> Response",
+        "Panel_Ordered o-> Time_to_Relapse",
+        "Panel_Ordered o-> Event",
+        "Treatment o-> Response",
+        "Treatment o-> Time_to_Relapse",
+        "Treatment o-> Event",
+        "Response o-o Time_to_Relapse",
+        "Response o-o Event",
+        "Time_to_Relapse o-o Event"
+      ]
+    },
+    {
+      "config": "MAR-surv1-hb0-hrd",
+      "n_edges": 56,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Treatment - Age",
+          "mark_at": "Age",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Treatment - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Treatment - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Treatment - Panel_Ordered",
+          "mark_at": "Panel_Ordered",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Age",
+          "mark_at": "Age",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Panel_Ordered",
+          "mark_at": "Panel_Ordered",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Time_to_Relapse - Age",
+          "mark_at": "Age",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Time_to_Relapse - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Time_to_Relapse - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Time_to_Relapse - Panel_Ordered",
+          "mark_at": "Panel_Ordered",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Time_to_Relapse - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Event - Age",
+          "mark_at": "Age",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Event - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Event - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Event - Panel_Ordered",
+          "mark_at": "Panel_Ordered",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Event - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age --> Panel_Ordered",
+        "Age --> Treatment",
+        "Age --> Response",
+        "Age --> Time_to_Relapse",
+        "Age --> Event",
+        "Diagnosis_Year o-> Panel_Ordered",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "Diagnosis_Year o-> Time_to_Relapse",
+        "Diagnosis_Year o-> Event",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-o FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype --> Response",
+        "HPV_Genotype --> Time_to_Relapse",
+        "HPV_Genotype --> Event",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration --> Response",
+        "HPV_Integration --> Time_to_Relapse",
+        "HPV_Integration --> Event",
+        "Histology o-o PIK3CA",
+        "Histology o-o FIGO_Stage",
+        "Histology --> Treatment",
+        "Histology --> Response",
+        "Histology --> Time_to_Relapse",
+        "Histology --> Event",
+        "PIK3CA o-> Response",
+        "PIK3CA o-> Time_to_Relapse",
+        "PIK3CA o-> Event",
+        "BRCA1_2 o-> HRD_Score",
+        "ATM o-> HRD_Score",
+        "RAD51C o-> HRD_Score",
+        "PALB2 o-> HRD_Score",
+        "HRD_Score --> Treatment",
+        "HRD_Score --> Response",
+        "HRD_Score --> Time_to_Relapse",
+        "HRD_Score --> Event",
+        "FIGO_Stage --> Panel_Ordered",
+        "FIGO_Stage --> Treatment",
+        "FIGO_Stage --> Response",
+        "FIGO_Stage --> Time_to_Relapse",
+        "FIGO_Stage --> Event",
+        "Panel_Ordered --> Treatment",
+        "Panel_Ordered --> Response",
+        "Panel_Ordered --> Time_to_Relapse",
+        "Panel_Ordered --> Event",
+        "Treatment --> Response",
+        "Treatment --> Time_to_Relapse",
+        "Treatment --> Event",
+        "Response o-o Time_to_Relapse",
+        "Response o-o Event",
+        "Time_to_Relapse o-o Event"
+      ]
+    },
+    {
+      "config": "MAR-surv1-hb0-hrd_or_gene",
+      "n_edges": 68,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Treatment - Age",
+          "mark_at": "Age",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Treatment - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Treatment - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Treatment - Panel_Ordered",
+          "mark_at": "Panel_Ordered",
+          "cxsim": 3,
+          "tetrad": 1
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age --> Panel_Ordered",
+        "Age --> Treatment",
+        "Age o-> Response",
+        "Age o-> Time_to_Relapse",
+        "Age o-> Event",
+        "Diagnosis_Year o-> Panel_Ordered",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "Diagnosis_Year o-> Time_to_Relapse",
+        "Diagnosis_Year o-> Event",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-o FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype o-> Response",
+        "HPV_Genotype o-> Time_to_Relapse",
+        "HPV_Genotype o-> Event",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration o-> Response",
+        "HPV_Integration o-> Time_to_Relapse",
+        "HPV_Integration o-> Event",
+        "Histology o-o PIK3CA",
+        "Histology o-o FIGO_Stage",
+        "Histology --> Treatment",
+        "Histology o-> Response",
+        "Histology o-> Time_to_Relapse",
+        "Histology o-> Event",
+        "PIK3CA o-> Response",
+        "PIK3CA o-> Time_to_Relapse",
+        "PIK3CA o-> Event",
+        "BRCA1_2 o-> HRD_Score",
+        "BRCA1_2 o-> Response",
+        "BRCA1_2 o-> Time_to_Relapse",
+        "BRCA1_2 o-> Event",
+        "ATM o-> HRD_Score",
+        "ATM o-> Response",
+        "ATM o-> Time_to_Relapse",
+        "ATM o-> Event",
+        "RAD51C o-> HRD_Score",
+        "RAD51C o-> Response",
+        "RAD51C o-> Time_to_Relapse",
+        "RAD51C o-> Event",
+        "PALB2 o-> HRD_Score",
+        "PALB2 o-> Response",
+        "PALB2 o-> Time_to_Relapse",
+        "PALB2 o-> Event",
+        "HRD_Score --> Treatment",
+        "HRD_Score o-> Response",
+        "HRD_Score o-> Time_to_Relapse",
+        "HRD_Score o-> Event",
+        "FIGO_Stage --> Panel_Ordered",
+        "FIGO_Stage --> Treatment",
+        "FIGO_Stage o-> Response",
+        "FIGO_Stage o-> Time_to_Relapse",
+        "FIGO_Stage o-> Event",
+        "Panel_Ordered --> Treatment",
+        "Panel_Ordered o-> Response",
+        "Panel_Ordered o-> Time_to_Relapse",
+        "Panel_Ordered o-> Event",
+        "Treatment o-> Response",
+        "Treatment o-> Time_to_Relapse",
+        "Treatment o-> Event",
+        "Response o-o Time_to_Relapse",
+        "Response o-o Event",
+        "Time_to_Relapse o-o Event"
+      ]
+    },
+    {
+      "config": "MNAR-surv0-hb1-hrd",
+      "n_edges": 40,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Response - Age",
+          "mark_at": "Age",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Panel_Ordered",
+          "mark_at": "Panel_Ordered",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age o-> Panel_Ordered",
+        "Age o-> Treatment",
+        "Age --> Response",
+        "Diagnosis_Year o-> Panel_Ordered",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-> FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype --> Response",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration --> Response",
+        "Histology o-o PIK3CA",
+        "Histology o-> FIGO_Stage",
+        "Histology o-> Treatment",
+        "Histology --> Response",
+        "PIK3CA o-> Response",
+        "BRCA1_2 o-> HRD_Score",
+        "BRCA1_2 o-> Panel_Ordered",
+        "BRCA1_2 --> Treatment",
+        "BRCA1_2 --> Response",
+        "ATM o-> HRD_Score",
+        "RAD51C o-> HRD_Score",
+        "PALB2 o-> HRD_Score",
+        "HRD_Score --> Treatment",
+        "HRD_Score --> Response",
+        "Hemoglobin o-> FIGO_Stage",
+        "Hemoglobin o-> Panel_Ordered",
+        "Hemoglobin o-> Treatment",
+        "Hemoglobin o-> Response",
+        "FIGO_Stage <-> Panel_Ordered",
+        "FIGO_Stage o-> Treatment",
+        "FIGO_Stage --> Response",
+        "Panel_Ordered o-> Treatment",
+        "Panel_Ordered --> Response",
+        "Treatment --> Response"
+      ]
+    },
+    {
+      "config": "MNAR-surv0-hb1-hrd_or_gene",
+      "n_edges": 43,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age o-> Panel_Ordered",
+        "Age o-> Treatment",
+        "Age o-> Response",
+        "Diagnosis_Year o-> Panel_Ordered",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-> FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype o-> Response",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration o-> Response",
+        "Histology o-o PIK3CA",
+        "Histology o-> FIGO_Stage",
+        "Histology o-> Treatment",
+        "Histology o-> Response",
+        "PIK3CA o-> Response",
+        "BRCA1_2 o-> HRD_Score",
+        "BRCA1_2 o-> Panel_Ordered",
+        "BRCA1_2 --> Treatment",
+        "BRCA1_2 o-> Response",
+        "ATM o-> HRD_Score",
+        "ATM o-> Response",
+        "RAD51C o-> HRD_Score",
+        "RAD51C o-> Response",
+        "PALB2 o-> HRD_Score",
+        "PALB2 o-> Response",
+        "HRD_Score --> Treatment",
+        "HRD_Score o-> Response",
+        "Hemoglobin o-> FIGO_Stage",
+        "Hemoglobin o-> Panel_Ordered",
+        "Hemoglobin o-> Treatment",
+        "Hemoglobin o-> Response",
+        "FIGO_Stage <-> Panel_Ordered",
+        "FIGO_Stage o-> Treatment",
+        "FIGO_Stage o-> Response",
+        "Panel_Ordered o-> Treatment",
+        "Panel_Ordered o-> Response",
+        "Treatment o-> Response"
+      ]
+    },
+    {
+      "config": "MNAR-surv0-hb0-hrd",
+      "n_edges": 36,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Response - Age",
+          "mark_at": "Age",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Panel_Ordered",
+          "mark_at": "Panel_Ordered",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age o-> Panel_Ordered",
+        "Age o-> Treatment",
+        "Age --> Response",
+        "Diagnosis_Year o-> Panel_Ordered",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-> FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype --> Response",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration --> Response",
+        "Histology o-o PIK3CA",
+        "Histology o-> FIGO_Stage",
+        "Histology o-> Treatment",
+        "Histology --> Response",
+        "PIK3CA o-> Response",
+        "BRCA1_2 o-> HRD_Score",
+        "BRCA1_2 o-> Panel_Ordered",
+        "BRCA1_2 --> Treatment",
+        "BRCA1_2 --> Response",
+        "ATM o-> HRD_Score",
+        "RAD51C o-> HRD_Score",
+        "PALB2 o-> HRD_Score",
+        "HRD_Score --> Treatment",
+        "HRD_Score --> Response",
+        "FIGO_Stage <-> Panel_Ordered",
+        "FIGO_Stage o-> Treatment",
+        "FIGO_Stage --> Response",
+        "Panel_Ordered o-> Treatment",
+        "Panel_Ordered --> Response",
+        "Treatment --> Response"
+      ]
+    },
+    {
+      "config": "MNAR-surv0-hb0-hrd_or_gene",
+      "n_edges": 39,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age o-> Panel_Ordered",
+        "Age o-> Treatment",
+        "Age o-> Response",
+        "Diagnosis_Year o-> Panel_Ordered",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-> FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype o-> Response",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration o-> Response",
+        "Histology o-o PIK3CA",
+        "Histology o-> FIGO_Stage",
+        "Histology o-> Treatment",
+        "Histology o-> Response",
+        "PIK3CA o-> Response",
+        "BRCA1_2 o-> HRD_Score",
+        "BRCA1_2 o-> Panel_Ordered",
+        "BRCA1_2 --> Treatment",
+        "BRCA1_2 o-> Response",
+        "ATM o-> HRD_Score",
+        "ATM o-> Response",
+        "RAD51C o-> HRD_Score",
+        "RAD51C o-> Response",
+        "PALB2 o-> HRD_Score",
+        "PALB2 o-> Response",
+        "HRD_Score --> Treatment",
+        "HRD_Score o-> Response",
+        "FIGO_Stage <-> Panel_Ordered",
+        "FIGO_Stage o-> Treatment",
+        "FIGO_Stage o-> Response",
+        "Panel_Ordered o-> Treatment",
+        "Panel_Ordered o-> Response",
+        "Treatment o-> Response"
+      ]
+    },
+    {
+      "config": "MNAR-surv1-hb1-hrd",
+      "n_edges": 67,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Response - Age",
+          "mark_at": "Age",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Panel_Ordered",
+          "mark_at": "Panel_Ordered",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Time_to_Relapse - Age",
+          "mark_at": "Age",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Time_to_Relapse - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Time_to_Relapse - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Time_to_Relapse - Panel_Ordered",
+          "mark_at": "Panel_Ordered",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Time_to_Relapse - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Event - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Event - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Event - Panel_Ordered",
+          "mark_at": "Panel_Ordered",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Event - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age o-> Panel_Ordered",
+        "Age o-> Treatment",
+        "Age --> Response",
+        "Age --> Time_to_Relapse",
+        "Age o-> Event",
+        "Diagnosis_Year o-> Panel_Ordered",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "Diagnosis_Year o-> Time_to_Relapse",
+        "Diagnosis_Year o-> Event",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-> FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype --> Response",
+        "HPV_Genotype --> Time_to_Relapse",
+        "HPV_Genotype --> Event",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration --> Response",
+        "HPV_Integration --> Time_to_Relapse",
+        "HPV_Integration --> Event",
+        "Histology o-o PIK3CA",
+        "Histology o-> FIGO_Stage",
+        "Histology o-> Treatment",
+        "Histology o-> Response",
+        "Histology --> Time_to_Relapse",
+        "Histology --> Event",
+        "PIK3CA o-> Response",
+        "PIK3CA o-> Time_to_Relapse",
+        "PIK3CA o-> Event",
+        "BRCA1_2 o-> HRD_Score",
+        "BRCA1_2 o-> Panel_Ordered",
+        "BRCA1_2 --> Treatment",
+        "BRCA1_2 --> Response",
+        "BRCA1_2 --> Time_to_Relapse",
+        "BRCA1_2 --> Event",
+        "ATM o-> HRD_Score",
+        "RAD51C o-> HRD_Score",
+        "PALB2 o-> HRD_Score",
+        "HRD_Score --> Treatment",
+        "HRD_Score --> Response",
+        "HRD_Score --> Time_to_Relapse",
+        "HRD_Score --> Event",
+        "Hemoglobin o-> FIGO_Stage",
+        "Hemoglobin o-> Panel_Ordered",
+        "Hemoglobin o-> Treatment",
+        "Hemoglobin o-> Response",
+        "Hemoglobin o-> Time_to_Relapse",
+        "Hemoglobin o-> Event",
+        "FIGO_Stage <-> Panel_Ordered",
+        "FIGO_Stage o-> Treatment",
+        "FIGO_Stage --> Response",
+        "FIGO_Stage --> Time_to_Relapse",
+        "FIGO_Stage --> Event",
+        "Panel_Ordered o-> Treatment",
+        "Panel_Ordered --> Response",
+        "Panel_Ordered --> Time_to_Relapse",
+        "Panel_Ordered --> Event",
+        "Treatment --> Response",
+        "Treatment --> Time_to_Relapse",
+        "Treatment --> Event",
+        "Response o-o Time_to_Relapse",
+        "Response o-o Event",
+        "Time_to_Relapse o-o Event"
+      ]
+    },
+    {
+      "config": "MNAR-surv1-hb1-hrd_or_gene",
+      "n_edges": 76,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age o-> Panel_Ordered",
+        "Age o-> Treatment",
+        "Age o-> Response",
+        "Age o-> Time_to_Relapse",
+        "Age o-> Event",
+        "Diagnosis_Year o-> Panel_Ordered",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "Diagnosis_Year o-> Time_to_Relapse",
+        "Diagnosis_Year o-> Event",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-> FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype o-> Response",
+        "HPV_Genotype o-> Time_to_Relapse",
+        "HPV_Genotype o-> Event",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration o-> Response",
+        "HPV_Integration o-> Time_to_Relapse",
+        "HPV_Integration o-> Event",
+        "Histology o-o PIK3CA",
+        "Histology o-> FIGO_Stage",
+        "Histology o-> Treatment",
+        "Histology o-> Response",
+        "Histology o-> Time_to_Relapse",
+        "Histology o-> Event",
+        "PIK3CA o-> Response",
+        "PIK3CA o-> Time_to_Relapse",
+        "PIK3CA o-> Event",
+        "BRCA1_2 o-> HRD_Score",
+        "BRCA1_2 o-> Panel_Ordered",
+        "BRCA1_2 --> Treatment",
+        "BRCA1_2 o-> Response",
+        "BRCA1_2 o-> Time_to_Relapse",
+        "BRCA1_2 o-> Event",
+        "ATM o-> HRD_Score",
+        "ATM o-> Response",
+        "ATM o-> Time_to_Relapse",
+        "ATM o-> Event",
+        "RAD51C o-> HRD_Score",
+        "RAD51C o-> Response",
+        "RAD51C o-> Time_to_Relapse",
+        "RAD51C o-> Event",
+        "PALB2 o-> HRD_Score",
+        "PALB2 o-> Response",
+        "PALB2 o-> Time_to_Relapse",
+        "PALB2 o-> Event",
+        "HRD_Score --> Treatment",
+        "HRD_Score o-> Response",
+        "HRD_Score o-> Time_to_Relapse",
+        "HRD_Score o-> Event",
+        "Hemoglobin o-> FIGO_Stage",
+        "Hemoglobin o-> Panel_Ordered",
+        "Hemoglobin o-> Treatment",
+        "Hemoglobin o-> Response",
+        "Hemoglobin o-> Time_to_Relapse",
+        "Hemoglobin o-> Event",
+        "FIGO_Stage <-> Panel_Ordered",
+        "FIGO_Stage o-> Treatment",
+        "FIGO_Stage o-> Response",
+        "FIGO_Stage o-> Time_to_Relapse",
+        "FIGO_Stage o-> Event",
+        "Panel_Ordered o-> Treatment",
+        "Panel_Ordered o-> Response",
+        "Panel_Ordered o-> Time_to_Relapse",
+        "Panel_Ordered o-> Event",
+        "Treatment o-> Response",
+        "Treatment o-> Time_to_Relapse",
+        "Treatment o-> Event",
+        "Response o-o Time_to_Relapse",
+        "Response o-o Event",
+        "Time_to_Relapse o-o Event"
+      ]
+    },
+    {
+      "config": "MNAR-surv1-hb0-hrd",
+      "n_edges": 61,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Response - Age",
+          "mark_at": "Age",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Panel_Ordered",
+          "mark_at": "Panel_Ordered",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Time_to_Relapse - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Time_to_Relapse - Panel_Ordered",
+          "mark_at": "Panel_Ordered",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Time_to_Relapse - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Event - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Event - Panel_Ordered",
+          "mark_at": "Panel_Ordered",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Event - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age o-> Panel_Ordered",
+        "Age o-> Treatment",
+        "Age --> Response",
+        "Age o-> Time_to_Relapse",
+        "Age o-> Event",
+        "Diagnosis_Year o-> Panel_Ordered",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "Diagnosis_Year o-> Time_to_Relapse",
+        "Diagnosis_Year o-> Event",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-> FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype --> Response",
+        "HPV_Genotype --> Time_to_Relapse",
+        "HPV_Genotype --> Event",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration --> Response",
+        "HPV_Integration --> Time_to_Relapse",
+        "HPV_Integration --> Event",
+        "Histology o-o PIK3CA",
+        "Histology o-> FIGO_Stage",
+        "Histology o-> Treatment",
+        "Histology o-> Response",
+        "Histology --> Time_to_Relapse",
+        "Histology --> Event",
+        "PIK3CA o-> Response",
+        "PIK3CA o-> Time_to_Relapse",
+        "PIK3CA o-> Event",
+        "BRCA1_2 o-> HRD_Score",
+        "BRCA1_2 o-> Panel_Ordered",
+        "BRCA1_2 --> Treatment",
+        "BRCA1_2 --> Response",
+        "BRCA1_2 --> Time_to_Relapse",
+        "BRCA1_2 --> Event",
+        "ATM o-> HRD_Score",
+        "RAD51C o-> HRD_Score",
+        "PALB2 o-> HRD_Score",
+        "HRD_Score --> Treatment",
+        "HRD_Score --> Response",
+        "HRD_Score --> Time_to_Relapse",
+        "HRD_Score --> Event",
+        "FIGO_Stage <-> Panel_Ordered",
+        "FIGO_Stage o-> Treatment",
+        "FIGO_Stage --> Response",
+        "FIGO_Stage o-> Time_to_Relapse",
+        "FIGO_Stage o-> Event",
+        "Panel_Ordered o-> Treatment",
+        "Panel_Ordered --> Response",
+        "Panel_Ordered --> Time_to_Relapse",
+        "Panel_Ordered --> Event",
+        "Treatment --> Response",
+        "Treatment --> Time_to_Relapse",
+        "Treatment --> Event",
+        "Response o-o Time_to_Relapse",
+        "Response o-o Event",
+        "Time_to_Relapse o-o Event"
+      ]
+    },
+    {
+      "config": "MNAR-surv1-hb0-hrd_or_gene",
+      "n_edges": 70,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age o-> Panel_Ordered",
+        "Age o-> Treatment",
+        "Age o-> Response",
+        "Age o-> Time_to_Relapse",
+        "Age o-> Event",
+        "Diagnosis_Year o-> Panel_Ordered",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "Diagnosis_Year o-> Time_to_Relapse",
+        "Diagnosis_Year o-> Event",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-> FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype o-> Response",
+        "HPV_Genotype o-> Time_to_Relapse",
+        "HPV_Genotype o-> Event",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration o-> Response",
+        "HPV_Integration o-> Time_to_Relapse",
+        "HPV_Integration o-> Event",
+        "Histology o-o PIK3CA",
+        "Histology o-> FIGO_Stage",
+        "Histology o-> Treatment",
+        "Histology o-> Response",
+        "Histology o-> Time_to_Relapse",
+        "Histology o-> Event",
+        "PIK3CA o-> Response",
+        "PIK3CA o-> Time_to_Relapse",
+        "PIK3CA o-> Event",
+        "BRCA1_2 o-> HRD_Score",
+        "BRCA1_2 o-> Panel_Ordered",
+        "BRCA1_2 --> Treatment",
+        "BRCA1_2 o-> Response",
+        "BRCA1_2 o-> Time_to_Relapse",
+        "BRCA1_2 o-> Event",
+        "ATM o-> HRD_Score",
+        "ATM o-> Response",
+        "ATM o-> Time_to_Relapse",
+        "ATM o-> Event",
+        "RAD51C o-> HRD_Score",
+        "RAD51C o-> Response",
+        "RAD51C o-> Time_to_Relapse",
+        "RAD51C o-> Event",
+        "PALB2 o-> HRD_Score",
+        "PALB2 o-> Response",
+        "PALB2 o-> Time_to_Relapse",
+        "PALB2 o-> Event",
+        "HRD_Score --> Treatment",
+        "HRD_Score o-> Response",
+        "HRD_Score o-> Time_to_Relapse",
+        "HRD_Score o-> Event",
+        "FIGO_Stage <-> Panel_Ordered",
+        "FIGO_Stage o-> Treatment",
+        "FIGO_Stage o-> Response",
+        "FIGO_Stage o-> Time_to_Relapse",
+        "FIGO_Stage o-> Event",
+        "Panel_Ordered o-> Treatment",
+        "Panel_Ordered o-> Response",
+        "Panel_Ordered o-> Time_to_Relapse",
+        "Panel_Ordered o-> Event",
+        "Treatment o-> Response",
+        "Treatment o-> Time_to_Relapse",
+        "Treatment o-> Event",
+        "Response o-o Time_to_Relapse",
+        "Response o-o Event",
+        "Time_to_Relapse o-o Event"
+      ]
+    },
+    {
+      "config": "none-surv0-hb1-hrd",
+      "n_edges": 33,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Response - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age o-> Treatment",
+        "Age o-> Response",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-> FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype --> Response",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration --> Response",
+        "Histology o-o PIK3CA",
+        "Histology o-> FIGO_Stage",
+        "Histology o-> Treatment",
+        "Histology o-> Response",
+        "PIK3CA o-> Response",
+        "BRCA1_2 o-> HRD_Score",
+        "ATM o-> HRD_Score",
+        "RAD51C o-> HRD_Score",
+        "PALB2 o-> HRD_Score",
+        "HRD_Score --> Treatment",
+        "HRD_Score --> Response",
+        "Hemoglobin o-> FIGO_Stage",
+        "Hemoglobin o-> Treatment",
+        "Hemoglobin o-> Response",
+        "FIGO_Stage o-> Treatment",
+        "FIGO_Stage --> Response",
+        "Panel_Ordered o-> Treatment",
+        "Panel_Ordered o-> Response",
+        "Treatment --> Response"
+      ]
+    },
+    {
+      "config": "none-surv0-hb1-hrd_or_gene",
+      "n_edges": 37,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age o-> Treatment",
+        "Age o-> Response",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-> FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype o-> Response",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration o-> Response",
+        "Histology o-o PIK3CA",
+        "Histology o-> FIGO_Stage",
+        "Histology o-> Treatment",
+        "Histology o-> Response",
+        "PIK3CA o-> Response",
+        "BRCA1_2 o-> HRD_Score",
+        "BRCA1_2 o-> Response",
+        "ATM o-> HRD_Score",
+        "ATM o-> Response",
+        "RAD51C o-> HRD_Score",
+        "RAD51C o-> Response",
+        "PALB2 o-> HRD_Score",
+        "PALB2 o-> Response",
+        "HRD_Score --> Treatment",
+        "HRD_Score o-> Response",
+        "Hemoglobin o-> FIGO_Stage",
+        "Hemoglobin o-> Treatment",
+        "Hemoglobin o-> Response",
+        "FIGO_Stage o-> Treatment",
+        "FIGO_Stage o-> Response",
+        "Panel_Ordered o-> Treatment",
+        "Panel_Ordered o-> Response",
+        "Treatment o-> Response"
+      ]
+    },
+    {
+      "config": "none-surv0-hb0-hrd",
+      "n_edges": 30,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Treatment - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age o-> Treatment",
+        "Age o-> Response",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-o FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype --> Response",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration --> Response",
+        "Histology o-o PIK3CA",
+        "Histology o-o FIGO_Stage",
+        "Histology --> Treatment",
+        "Histology --> Response",
+        "PIK3CA o-> Response",
+        "BRCA1_2 o-> HRD_Score",
+        "ATM o-> HRD_Score",
+        "RAD51C o-> HRD_Score",
+        "PALB2 o-> HRD_Score",
+        "HRD_Score --> Treatment",
+        "HRD_Score --> Response",
+        "FIGO_Stage o-> Treatment",
+        "FIGO_Stage o-> Response",
+        "Panel_Ordered o-> Treatment",
+        "Panel_Ordered o-> Response",
+        "Treatment --> Response"
+      ]
+    },
+    {
+      "config": "none-surv0-hb0-hrd_or_gene",
+      "n_edges": 34,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Treatment - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age o-> Treatment",
+        "Age o-> Response",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-o FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype o-> Response",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration o-> Response",
+        "Histology o-o PIK3CA",
+        "Histology o-o FIGO_Stage",
+        "Histology --> Treatment",
+        "Histology o-> Response",
+        "PIK3CA o-> Response",
+        "BRCA1_2 o-> HRD_Score",
+        "BRCA1_2 o-> Response",
+        "ATM o-> HRD_Score",
+        "ATM o-> Response",
+        "RAD51C o-> HRD_Score",
+        "RAD51C o-> Response",
+        "PALB2 o-> HRD_Score",
+        "PALB2 o-> Response",
+        "HRD_Score --> Treatment",
+        "HRD_Score o-> Response",
+        "FIGO_Stage o-> Treatment",
+        "FIGO_Stage o-> Response",
+        "Panel_Ordered o-> Treatment",
+        "Panel_Ordered o-> Response",
+        "Treatment o-> Response"
+      ]
+    },
+    {
+      "config": "none-surv1-hb1-hrd",
+      "n_edges": 58,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Response - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Time_to_Relapse - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Time_to_Relapse - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Event - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Event - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age o-> Treatment",
+        "Age o-> Response",
+        "Age o-> Time_to_Relapse",
+        "Age o-> Event",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "Diagnosis_Year o-> Time_to_Relapse",
+        "Diagnosis_Year o-> Event",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-> FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype --> Response",
+        "HPV_Genotype --> Time_to_Relapse",
+        "HPV_Genotype --> Event",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration --> Response",
+        "HPV_Integration --> Time_to_Relapse",
+        "HPV_Integration --> Event",
+        "Histology o-o PIK3CA",
+        "Histology o-> FIGO_Stage",
+        "Histology o-> Treatment",
+        "Histology o-> Response",
+        "Histology --> Time_to_Relapse",
+        "Histology --> Event",
+        "PIK3CA o-> Response",
+        "PIK3CA o-> Time_to_Relapse",
+        "PIK3CA o-> Event",
+        "BRCA1_2 o-> HRD_Score",
+        "ATM o-> HRD_Score",
+        "RAD51C o-> HRD_Score",
+        "PALB2 o-> HRD_Score",
+        "HRD_Score --> Treatment",
+        "HRD_Score --> Response",
+        "HRD_Score --> Time_to_Relapse",
+        "HRD_Score --> Event",
+        "Hemoglobin o-> FIGO_Stage",
+        "Hemoglobin o-> Treatment",
+        "Hemoglobin o-> Response",
+        "Hemoglobin o-> Time_to_Relapse",
+        "Hemoglobin o-> Event",
+        "FIGO_Stage o-> Treatment",
+        "FIGO_Stage --> Response",
+        "FIGO_Stage o-> Time_to_Relapse",
+        "FIGO_Stage o-> Event",
+        "Panel_Ordered o-> Treatment",
+        "Panel_Ordered o-> Response",
+        "Panel_Ordered o-> Time_to_Relapse",
+        "Panel_Ordered o-> Event",
+        "Treatment --> Response",
+        "Treatment --> Time_to_Relapse",
+        "Treatment --> Event",
+        "Response o-o Time_to_Relapse",
+        "Response o-o Event",
+        "Time_to_Relapse o-o Event"
+      ]
+    },
+    {
+      "config": "none-surv1-hb1-hrd_or_gene",
+      "n_edges": 70,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age o-> Treatment",
+        "Age o-> Response",
+        "Age o-> Time_to_Relapse",
+        "Age o-> Event",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "Diagnosis_Year o-> Time_to_Relapse",
+        "Diagnosis_Year o-> Event",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-> FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype o-> Response",
+        "HPV_Genotype o-> Time_to_Relapse",
+        "HPV_Genotype o-> Event",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration o-> Response",
+        "HPV_Integration o-> Time_to_Relapse",
+        "HPV_Integration o-> Event",
+        "Histology o-o PIK3CA",
+        "Histology o-> FIGO_Stage",
+        "Histology o-> Treatment",
+        "Histology o-> Response",
+        "Histology o-> Time_to_Relapse",
+        "Histology o-> Event",
+        "PIK3CA o-> Response",
+        "PIK3CA o-> Time_to_Relapse",
+        "PIK3CA o-> Event",
+        "BRCA1_2 o-> HRD_Score",
+        "BRCA1_2 o-> Response",
+        "BRCA1_2 o-> Time_to_Relapse",
+        "BRCA1_2 o-> Event",
+        "ATM o-> HRD_Score",
+        "ATM o-> Response",
+        "ATM o-> Time_to_Relapse",
+        "ATM o-> Event",
+        "RAD51C o-> HRD_Score",
+        "RAD51C o-> Response",
+        "RAD51C o-> Time_to_Relapse",
+        "RAD51C o-> Event",
+        "PALB2 o-> HRD_Score",
+        "PALB2 o-> Response",
+        "PALB2 o-> Time_to_Relapse",
+        "PALB2 o-> Event",
+        "HRD_Score --> Treatment",
+        "HRD_Score o-> Response",
+        "HRD_Score o-> Time_to_Relapse",
+        "HRD_Score o-> Event",
+        "Hemoglobin o-> FIGO_Stage",
+        "Hemoglobin o-> Treatment",
+        "Hemoglobin o-> Response",
+        "Hemoglobin o-> Time_to_Relapse",
+        "Hemoglobin o-> Event",
+        "FIGO_Stage o-> Treatment",
+        "FIGO_Stage o-> Response",
+        "FIGO_Stage o-> Time_to_Relapse",
+        "FIGO_Stage o-> Event",
+        "Panel_Ordered o-> Treatment",
+        "Panel_Ordered o-> Response",
+        "Panel_Ordered o-> Time_to_Relapse",
+        "Panel_Ordered o-> Event",
+        "Treatment o-> Response",
+        "Treatment o-> Time_to_Relapse",
+        "Treatment o-> Event",
+        "Response o-o Time_to_Relapse",
+        "Response o-o Event",
+        "Time_to_Relapse o-o Event"
+      ]
+    },
+    {
+      "config": "none-surv1-hb0-hrd",
+      "n_edges": 53,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Treatment - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Response - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Time_to_Relapse - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Time_to_Relapse - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Event - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        },
+        {
+          "edge": "Event - Treatment",
+          "mark_at": "Treatment",
+          "cxsim": 3,
+          "tetrad": 1
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age o-> Treatment",
+        "Age o-> Response",
+        "Age o-> Time_to_Relapse",
+        "Age o-> Event",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "Diagnosis_Year o-> Time_to_Relapse",
+        "Diagnosis_Year o-> Event",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-o FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype --> Response",
+        "HPV_Genotype --> Time_to_Relapse",
+        "HPV_Genotype --> Event",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration --> Response",
+        "HPV_Integration --> Time_to_Relapse",
+        "HPV_Integration --> Event",
+        "Histology o-o PIK3CA",
+        "Histology o-o FIGO_Stage",
+        "Histology --> Treatment",
+        "Histology --> Response",
+        "Histology --> Time_to_Relapse",
+        "Histology --> Event",
+        "PIK3CA o-> Response",
+        "PIK3CA o-> Time_to_Relapse",
+        "PIK3CA o-> Event",
+        "BRCA1_2 o-> HRD_Score",
+        "ATM o-> HRD_Score",
+        "RAD51C o-> HRD_Score",
+        "PALB2 o-> HRD_Score",
+        "HRD_Score --> Treatment",
+        "HRD_Score --> Response",
+        "HRD_Score --> Time_to_Relapse",
+        "HRD_Score --> Event",
+        "FIGO_Stage o-> Treatment",
+        "FIGO_Stage o-> Response",
+        "FIGO_Stage o-> Time_to_Relapse",
+        "FIGO_Stage o-> Event",
+        "Panel_Ordered o-> Treatment",
+        "Panel_Ordered o-> Response",
+        "Panel_Ordered o-> Time_to_Relapse",
+        "Panel_Ordered o-> Event",
+        "Treatment --> Response",
+        "Treatment --> Time_to_Relapse",
+        "Treatment --> Event",
+        "Response o-o Time_to_Relapse",
+        "Response o-o Event",
+        "Time_to_Relapse o-o Event"
+      ]
+    },
+    {
+      "config": "none-surv1-hb0-hrd_or_gene",
+      "n_edges": 65,
+      "differences": [
+        {
+          "edge": "Age - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - Histology",
+          "mark_at": "Histology",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - PIK3CA",
+          "mark_at": "PIK3CA",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - TP53",
+          "mark_at": "TP53",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Genotype - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "HPV_Integration - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Histology - FIGO_Stage",
+          "mark_at": "FIGO_Stage",
+          "cxsim": 2,
+          "tetrad": 3
+        },
+        {
+          "edge": "PIK3CA - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "TP53 - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "HRD_Score - HPV_Integration",
+          "mark_at": "HPV_Integration",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "FIGO_Stage - HPV_Genotype",
+          "mark_at": "HPV_Genotype",
+          "cxsim": 1,
+          "tetrad": 3
+        },
+        {
+          "edge": "Treatment - Histology",
+          "mark_at": "Histology",
+          "cxsim": 3,
+          "tetrad": 1
+        }
+      ],
+      "tetrad_pag": [
+        "Age o-o HPV_Genotype",
+        "Age o-> Treatment",
+        "Age o-> Response",
+        "Age o-> Time_to_Relapse",
+        "Age o-> Event",
+        "Diagnosis_Year o-> Treatment",
+        "Diagnosis_Year o-> Response",
+        "Diagnosis_Year o-> Time_to_Relapse",
+        "Diagnosis_Year o-> Event",
+        "HPV_Genotype o-o HPV_Integration",
+        "HPV_Genotype o-o Histology",
+        "HPV_Genotype o-o PIK3CA",
+        "HPV_Genotype o-o TP53",
+        "HPV_Genotype o-o FIGO_Stage",
+        "HPV_Genotype --> Treatment",
+        "HPV_Genotype o-> Response",
+        "HPV_Genotype o-> Time_to_Relapse",
+        "HPV_Genotype o-> Event",
+        "HPV_Integration o-> HRD_Score",
+        "HPV_Integration o-> Response",
+        "HPV_Integration o-> Time_to_Relapse",
+        "HPV_Integration o-> Event",
+        "Histology o-o PIK3CA",
+        "Histology o-o FIGO_Stage",
+        "Histology --> Treatment",
+        "Histology o-> Response",
+        "Histology o-> Time_to_Relapse",
+        "Histology o-> Event",
+        "PIK3CA o-> Response",
+        "PIK3CA o-> Time_to_Relapse",
+        "PIK3CA o-> Event",
+        "BRCA1_2 o-> HRD_Score",
+        "BRCA1_2 o-> Response",
+        "BRCA1_2 o-> Time_to_Relapse",
+        "BRCA1_2 o-> Event",
+        "ATM o-> HRD_Score",
+        "ATM o-> Response",
+        "ATM o-> Time_to_Relapse",
+        "ATM o-> Event",
+        "RAD51C o-> HRD_Score",
+        "RAD51C o-> Response",
+        "RAD51C o-> Time_to_Relapse",
+        "RAD51C o-> Event",
+        "PALB2 o-> HRD_Score",
+        "PALB2 o-> Response",
+        "PALB2 o-> Time_to_Relapse",
+        "PALB2 o-> Event",
+        "HRD_Score --> Treatment",
+        "HRD_Score o-> Response",
+        "HRD_Score o-> Time_to_Relapse",
+        "HRD_Score o-> Event",
+        "FIGO_Stage o-> Treatment",
+        "FIGO_Stage o-> Response",
+        "FIGO_Stage o-> Time_to_Relapse",
+        "FIGO_Stage o-> Event",
+        "Panel_Ordered o-> Treatment",
+        "Panel_Ordered o-> Response",
+        "Panel_Ordered o-> Time_to_Relapse",
+        "Panel_Ordered o-> Event",
+        "Treatment o-> Response",
+        "Treatment o-> Time_to_Relapse",
+        "Treatment o-> Event",
+        "Response o-o Time_to_Relapse",
+        "Response o-o Event",
+        "Time_to_Relapse o-o Event"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "config": "MCAR-surv0-hb0-hrd",
+    "edge": "HPV_Genotype - Age",
+    "mark_at": "Age",
+    "msep_equivalent": true,
+    "n_tests": 4456448
+  },
+  {
+    "config": "MCAR-surv0-hb0-hrd",
+    "edge": "FIGO_Stage - Histology",
+    "mark_at": "Histology",
+    "msep_equivalent": true,
+    "n_tests": 4456448
+  },
+  {
+    "config": "MCAR-surv0-hb0-hrd",
+    "edge": "Treatment - Diagnosis_Year",
+    "mark_at": "Diagnosis_Year",
+    "msep_equivalent": true,
+    "n_tests": 4456448
+  }
+]

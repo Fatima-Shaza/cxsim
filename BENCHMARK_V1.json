@@ -1,0 +1,253 @@
+{
+  "benchmark_version": "v1",
+  "package_version": "1.0.0",
+  "default_config_hash": "d7feaefda1efd552",
+  "default_config": {
+    "n": 4000,
+    "seed": 1,
+    "missingness_mode": "MNAR",
+    "target_missing_rate": 0.4,
+    "effect_scale": 1.0,
+    "simulate_survival": false,
+    "include_hemoglobin": true,
+    "parpi_benefit_rule": "hrd",
+    "cohort": "fudan",
+    "calibration_n": 200000,
+    "calibration_seed": 20240601,
+    "assert_reversal": true,
+    "missing_rate_tolerance": 0.01,
+    "u_access_mean": 0.0,
+    "age_mean": 50.0,
+    "age_sd": 11.0,
+    "age_min": 22.0,
+    "age_max": 85.0,
+    "year_min": 2012,
+    "year_max": 2023,
+    "year_weight_slope": 0.03,
+    "target_hpv": [
+      0.6,
+      0.1,
+      0.23,
+      0.07
+    ],
+    "p_integration": [
+      0.7,
+      0.9,
+      0.6
+    ],
+    "target_histology": [
+      0.82,
+      0.14,
+      0.04
+    ],
+    "target_pik3ca": 0.28,
+    "target_tp53": 0.065,
+    "p_brca1_2": 0.06,
+    "p_atm": 0.05,
+    "p_rad51c": 0.01,
+    "p_palb2": 0.01,
+    "p_kmt2d_decoy": 0.1,
+    "target_hrd_median": 25.0,
+    "hrd_nb_dispersion": 3.5,
+    "hrd_max": 100,
+    "target_figo": [
+      0.15,
+      0.4,
+      0.35,
+      0.1
+    ],
+    "target_parpi_share_eligible": 0.12,
+    "target_ici_share_eligible": 0.3,
+    "target_response": 0.75,
+    "hb_mean": 12.0,
+    "hb_sd": 1.4,
+    "parpi_year": 2018,
+    "ici_year": 2021,
+    "temporal_test_year": 2021,
+    "b_age_hpv18": 0.1,
+    "b_age_hpvother": 0.15,
+    "b_age_hpvneg": 0.35,
+    "b_hpv18_adeno": 1.6,
+    "b_hpvneg_adeno": 1.4,
+    "b_hpv18_other": 0.8,
+    "b_hpvneg_other": 1.2,
+    "b_hpv16_pik3ca": 0.2,
+    "b_adeno_pik3ca": -0.55,
+    "b_other_pik3ca": -0.3,
+    "b_hpvneg_tp53": 2.8,
+    "b_brca_hrd": 0.25,
+    "b_atm_hrd": 0.15,
+    "b_rad51c_hrd": 0.3,
+    "b_palb2_hrd": 0.2,
+    "b_integration_hrd": 0.08,
+    "b_u_hb": 0.85,
+    "b_hpv18_figo": 0.45,
+    "b_hpvneg_figo": 0.55,
+    "b_adeno_figo": 0.45,
+    "b_other_figo": 0.4,
+    "b_u_figo": -1.0,
+    "b_age_panel": -0.3,
+    "b_year_panel": 0.15,
+    "b_figo_panel": 0.35,
+    "b_u_panel": 1.1,
+    "b_brca_panel": 1.5,
+    "b_figo_parpi": 1.0,
+    "b_u_parpi": -1.55,
+    "b_age_parpi": -0.25,
+    "b_hrdobs_parpi": 2.5,
+    "b_figo_ici": 1.1,
+    "b_u_ici": -1.25,
+    "b_age_ici": -0.25,
+    "b_parpi_hrdhigh": 0.9,
+    "b_ici_base": 0.2,
+    "b_ici_integration_extra": 0.3,
+    "b_figo_resp": -0.75,
+    "b_hrd_resp": -0.15,
+    "b_pik3ca_resp": -0.4,
+    "b_adeno_resp": -0.5,
+    "b_other_resp": -0.4,
+    "b_age_resp": -0.05,
+    "b_u_resp": 0.85,
+    "b_integration_resp": -0.4,
+    "b_hb_resp": 0.25,
+    "weibull_shape": 1.2,
+    "surv_kappa": 0.8,
+    "weibull_h0": -4.6,
+    "target_rfs_36m": 0.65,
+    "study_end_year": 2025.0,
+    "target_median_followup": 36.0,
+    "weak_edges": [
+      [
+        "HPV_Integration",
+        "HRD_Score"
+      ],
+      [
+        "HPV_Genotype",
+        "PIK3CA"
+      ],
+      [
+        "Age",
+        "Response"
+      ]
+    ],
+    "ood_fraction": 0.02,
+    "mechanism_pik3ca_multiplier": 3.0
+  },
+  "suite_grid": {
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "ns": [
+      500,
+      2000,
+      4000
+    ],
+    "rates": [
+      0.3,
+      0.5
+    ],
+    "modes": [
+      "MCAR",
+      "MAR",
+      "MNAR"
+    ],
+    "effect_scales": [
+      0.5,
+      1.0
+    ]
+  },
+  "source_sha256": {
+    "cxsim/__init__.py": "b5c4cccc345604eeb59f27859a72628ea3c17fd5565b07807e19ce1f44207889",
+    "cxsim/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "cxsim/cli.py": "38890413458d94f95fbccea934824333e4f8bc3875d8c588df4608d8d1c6c197",
+    "cxsim/cohort.py": "48aee8ba1bf35011bfc26347110fddc79af2c201411ca34bcadb803f786b8da5",
+    "cxsim/config.py": "6bfa4cac2f277f604489d468a90d7250addee7622f055105f79d4f3d2623bc75",
+    "cxsim/graph.py": "6a724c32e7a62a2b72597387ae472f7e69e46cb2c9c2476a5b748b5177df136e",
+    "cxsim/groundtruth.py": "01317394d6a85e64165e4c8f88cc7dc0cf30b798ed154aaf4d7a50550e175038",
+    "cxsim/io.py": "e702c01d0595c7a7b62d2e74609404704fc577c86a0467188766b862a31391a3",
+    "cxsim/missingness.py": "971d89e209dacec5b1d0c965c7f1ddcf8f861412c6499596a85c08576ecf8b58",
+    "cxsim/realdata.py": "b6759e7fab8e5c298a9b84773b21285d88b1a6a06eea123d0c9b9d6e20e1fa59",
+    "cxsim/scm.py": "2275c3bae2382852346b8a0569bb3739c09877657bfc882142bd33fbee504b1d",
+    "cxsim/score.py": "731b24ae64e34322332f85aa579b27e145555f9909ed607ec1a492b17bcd3d92",
+    "cxsim/stats.py": "15cf0fd9d6d539b5290e95e25bb7cb640c0c860b642cc4a4e86a725265efbcc2",
+    "cxsim/suite.py": "298c8d49e9f0cdf47cfe0926274a7ca1047c961c1632eacc79f72c63e0865c46",
+    "cxsim/validate.py": "a0d76ebfe67765f2e49dca66844a857b2459c8ff64a31e46dbf00956b42d2ca5"
+  },
+  "source_sha256_combined": "29c194a30a1b3872732151c54a69126c41fdbd8ab8a71f0e2411e5eef6af3758",
+  "pag_verification": {
+    "crosscheck_results.json": {
+      "tool": "Tetrad causal-cmd 7.6.8 DagToPag (complete rule set)",
+      "jar_sha1": "a57e467ce03dd5f1e7ac63b4a1d690246801c02e",
+      "total_mark_differences": 155
+    },
+    "verify_disputes.json": {
+      "tool_compared": "Tetrad causal-cmd 7.6.8 DagToPag (complete rule set)",
+      "pag": "untiered",
+      "n_disputed": 155,
+      "circles_proven": 155,
+      "not_proven": 0,
+      "true_mag_tail_at_all": true
+    },
+    "crosscheck_results_tiered.json": {
+      "tool": "Tetrad causal-cmd 7.6.8 DagToPag (complete rule set, tier knowledge)",
+      "jar_sha1": "a57e467ce03dd5f1e7ac63b4a1d690246801c02e",
+      "pag": "tiered",
+      "total_mark_differences": 499
+    },
+    "crosscheck_results_cl_tiered.json": {
+      "tool": "causal-learn FCI, d-separation oracle, tier BackgroundKnowledge",
+      "pag": "tiered",
+      "total_mark_differences": 672
+    },
+    "verify_disputes_tiered.json": {
+      "tool_compared": "causal-learn FCI, d-separation oracle, tier BackgroundKnowledge",
+      "pag": "tiered",
+      "n_disputed": 672,
+      "circles_proven": 672,
+      "not_proven": 0,
+      "true_mag_tail_at_all": true
+    }
+  },
+  "pag_verification_notes": [
+    "crosscheck_results_tiered.json is NOT evidence either way: Tetrad 7.6.8 DagToPag returns byte-identical PAGs with and without Knowledge, i.e. it ignores tiers. The tiered PAG is checked against causal-learn.",
+    "Every disputed endpoint (155 untiered vs Tetrad, 672 tiered vs causal-learn) is cxsim circle vs tool tail; each was proven a circle by an exactly Markov-equivalent, ancestral (and tier-respecting) witness MAG with an arrowhead at that endpoint (Spirtes-Richardson / Ali-Richardson-Spirtes criterion)."
+  ],
+  "msep_spotchecks": [
+    {
+      "config": "MCAR-surv0-hb0-hrd",
+      "edge": "HPV_Genotype - Age",
+      "mark_at": "Age",
+      "msep_equivalent": true,
+      "n_tests": 4456448
+    },
+    {
+      "config": "MCAR-surv0-hb0-hrd",
+      "edge": "FIGO_Stage - Histology",
+      "mark_at": "Histology",
+      "msep_equivalent": true,
+      "n_tests": 4456448
+    },
+    {
+      "config": "MCAR-surv0-hb0-hrd",
+      "edge": "Treatment - Diagnosis_Year",
+      "mark_at": "Diagnosis_Year",
+      "msep_equivalent": true,
+      "n_tests": 4456448
+    }
+  ],
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1"
+  }
+}
