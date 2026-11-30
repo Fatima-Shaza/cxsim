@@ -108,7 +108,11 @@ def build_nodes(cfg: SimConfig, mechanism: str | None = None) -> list[NodeSpec]:
 
     ``mechanism="pik3ca"`` multiplies the PIK3CA -> Response (and hazard) slope by
     ``cfg.mechanism_pik3ca_multiplier``: the single mechanism change of the OOD cohort.
+    Benchmark-v2 configs (:class:`cxsim.config.SimConfigV2`) are built by :mod:`cxsim.scm_v2`.
     """
+    if cfg.version == "v2":
+        from .scm_v2 import build_nodes_v2
+        return build_nodes_v2(cfg, mechanism)
     s = cfg.scaled
     nodes: list[NodeSpec] = []
     age10 = _dec("Age", 50.0, 10.0)
@@ -283,11 +287,33 @@ def _calibrate_node(cfg: SimConfig, spec: NodeSpec, pa, n: int, data) -> object:
             p = r / (r + mu)
             return 0.5 * (stats.nbinom.cdf(m - 1, r, p).mean() + stats.nbinom.cdf(m, r, p).mean()) - 0.5
         return optimize.brentq(f, 0.0, 6.0, xtol=1e-10)
-    if name == "FIGO_Stage":
+    if name == "FIGO_Stage" and spec.kind == "ordinal":
         eta = linear_predictor(spec, pa, n)
         cum = np.cumsum(cfg.target_figo)[:-1]
         return np.array([optimize.brentq(lambda c: special.expit(c - eta).mean() - t, -30, 30, xtol=1e-12)
                          for t in cum])
+    if name in V2_ORDINAL_TARGETS:
+        eta = linear_predictor(spec, pa, n)
+        cum = np.cumsum(getattr(cfg, V2_ORDINAL_TARGETS[name]))[:-1]
+        return np.array([optimize.brentq(lambda c: special.expit(c - eta).mean() - t, -30, 30, xtol=1e-12)
+                         for t in cum])
+    if spec.kind == "figo2018":
+        # cumulative targets of the FINAL local-extent category; the scope rule only moves T1b3/T2a2 -> T2b,
+        # so P(T <= 0) depends on the first cut-point alone and P(T <= k), k >= 1, on cut-point k alone.
+        eta = linear_predictor(spec, pa, n)
+        small = ((pa["Tumor_Size_cm"] <= 4.0) & (pa["Node_Status"] == 0)).astype(float)
+        cum = np.cumsum(cfg.target_t_local)[:-1]
+        cuts = [optimize.brentq(lambda c: (special.expit(c - eta) * (1 - small)).mean() - cum[0], -30, 30,
+                                xtol=1e-12)]
+        cuts += [optimize.brentq(lambda c: special.expit(c - eta).mean() - t, -30, 30, xtol=1e-12) for t in cum[1:]]
+        return np.array(cuts)
+    if name in V2_BERNOULLI_TARGETS:
+        target = getattr(cfg, V2_BERNOULLI_TARGETS[name])
+        lp = linear_predictor(spec, pa, n)
+        return optimize.brentq(lambda a: special.expit(a + lp).mean() - target, -30, 30, xtol=1e-12)
+    if spec.kind == "binomial6":
+        lp = linear_predictor(spec, pa, n)
+        return optimize.brentq(lambda a: 6 * special.expit(a + lp).mean() - cfg.target_cis_mean, -30, 30, xtol=1e-12)
     if name == "Treatment":
         year = data["Diagnosis_Year"]
         elig = {1: (year >= cfg.parpi_year, cfg.target_parpi_share_eligible),
@@ -297,7 +323,18 @@ def _calibrate_node(cfg: SimConfig, spec: NodeSpec, pa, n: int, data) -> object:
 
 
 CALIBRATED = ("HPV_Genotype", "Histology", "PIK3CA", "TP53", "HRD_Score", "FIGO_Stage", "Treatment", "Response",
-              "C_censor", "T_relapse")
+              "C_censor", "T_relapse",
+              # benchmark v2
+              "PD_L1_CPS", "Node_Status", "Tumor_Size_cm", "SCC_Ag", "CA125", "PDL1_Ordered", "Brachytherapy",
+              "OTT_over_56d", "Cisplatin_Cycles")
+#: Calibrated nodes whose intercept is solved inside the sampler (they need their own noise draw).
+IN_SAMPLER = ("C_censor", "T_relapse", "Tumor_Size_cm", "SCC_Ag", "CA125", "PDL1_Ordered")
+V2_ORDINAL_TARGETS = {"PD_L1_CPS": "target_pdl1", "Node_Status": "target_nodes"}
+V2_BERNOULLI_TARGETS = {"Brachytherapy": "target_brachy", "OTT_over_56d": "target_ott"}
+#: v2 log-normal nodes: (median target, log-sd, lower clip, upper clip, decimals)
+V2_LOGNORMAL = {"Tumor_Size_cm": ("target_size_median", "size_log_sd", "size_min", "size_max", 1),
+                "SCC_Ag": ("target_scc_median", "scc_log_sd", 0.1, 500.0, 1),
+                "CA125": ("target_ca125_median", "ca125_log_sd", 1.0, 5000.0, 0)}
 
 
 def fixed_intercepts(cfg: SimConfig) -> dict[str, object]:
@@ -311,6 +348,7 @@ def fixed_intercepts(cfg: SimConfig) -> dict[str, object]:
         "KMT2D_decoy": float(special.logit(cfg.p_kmt2d_decoy)),
         "Hemoglobin": cfg.hb_mean,
         "T_relapse": cfg.weibull_h0,
+        **({"p16_IHC": float(special.logit(cfg.p_p16_hpvpos))} if cfg.version == "v2" else {}),
     }
 
 
@@ -335,6 +373,8 @@ def _sample_node(cfg: SimConfig, spec: NodeSpec, pa, params: dict, rng: np.rando
     if k == "bernoulli":
         if name == "Panel_Ordered":
             return missingness.sample_panel(cfg, spec, pa, params, rng, n, aux, calibrating)
+        if name == "PDL1_Ordered":
+            return missingness.sample_pdl1(cfg, spec, pa, params, rng, n, aux, calibrating)
         u = rng.random(n)
         p = special.expit(params[name] + linear_predictor(spec, pa, n))
         if name == "Response":
@@ -353,7 +393,19 @@ def _sample_node(cfg: SimConfig, spec: NodeSpec, pa, params: dict, rng: np.rando
         u = rng.random(n)
         eta = linear_predictor(spec, pa, n)
         cum = special.expit(params[name][None, :] - eta[:, None])  # P(Y <= k)
-        return (1 + (u[:, None] > cum).sum(axis=1)).astype(np.int64)
+        return (spec.levels[0] + (u[:, None] > cum).sum(axis=1)).astype(np.int64)
+    if k == "figo2018":
+        return _sample_figo2018(cfg, spec, pa, params, rng, n, aux)
+    if k == "lognormal":
+        med, sd, lo, hi, dec = V2_LOGNORMAL[name]
+        g = lambda v: getattr(cfg, v) if isinstance(v, str) else v  # noqa: E731
+        z = linear_predictor(spec, pa, n) + g(sd) * rng.standard_normal(n)
+        if calibrating:  # intercept so that the median hits the target exactly on the reference population
+            params[name] = float(np.log(g(med)) - np.median(z))
+        return np.round(np.clip(np.exp(params[name] + z), g(lo), g(hi)), dec)
+    if k == "binomial6":
+        p = special.expit(params[name] + linear_predictor(spec, pa, n))
+        return rng.binomial(6, p).astype(np.int64)
     if k == "negbin":
         mu = np.exp(params[name] + linear_predictor(spec, pa, n))
         lam = rng.gamma(cfg.hrd_nb_dispersion, mu / cfg.hrd_nb_dispersion)
@@ -386,6 +438,21 @@ def _sample_node(cfg: SimConfig, spec: NodeSpec, pa, params: dict, rng: np.rando
     raise ValueError(k)
 
 
+def _sample_figo2018(cfg, spec, pa, params, rng, n, aux) -> np.ndarray:
+    """FIGO 2018 stage from a local-extent T latent (proportional odds) plus the nodal rule."""
+    u, u2 = rng.random(n), rng.random(n)
+    eta = linear_predictor(spec, pa, n)
+    cum = special.expit(params[spec.name][None, :] - eta[:, None])
+    T = (u[:, None] > cum).sum(axis=1)
+    size, node = pa["Tumor_Size_cm"], pa["Node_Status"]
+    T = np.where((T == 0) & (size <= 4.0) & (node == 0), 1, T)  # scope rule: IB2/IIA1 is not LACC
+    p_iia2 = special.expit(special.logit(cfg.p_iia2_given_low) + cfg.scaled("b_size_iia2") * (size - 5.0))
+    local = np.select([T == 0, T == 1, T == 2, T == 3], [np.where(u2 < p_iia2, 2, 1), 3, 4, 5], 8)
+    figo = np.where(T == 4, 8, np.where(node == 2, 7, np.where(node == 1, 6, local)))
+    aux["T_local_extent"] = T.astype(np.int64)
+    return figo.astype(np.int64)
+
+
 @dataclass
 class SimResult:
     data: dict[str, np.ndarray]
@@ -407,7 +474,7 @@ def simulate(cfg: SimConfig, params: dict, n: int, rng: np.random.Generator, nod
     aux: dict[str, object] = {}
     for spec in nodes:
         pa = ParentView(spec.name, data, spec.parents)
-        if calibrating and spec.name in CALIBRATED and spec.name not in ("C_censor", "T_relapse") and (
+        if calibrating and spec.name in CALIBRATED and spec.name not in IN_SAMPLER and (
                 calibrate_only is None or spec.name in calibrate_only):
             params[spec.name] = _calibrate_node(cfg, spec, pa, n, data)
         do_cal = calibrating and (calibrate_only is None or spec.name in calibrate_only)

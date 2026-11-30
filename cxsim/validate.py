@@ -73,8 +73,11 @@ def marginal_table(cfg: SimConfig, oracle: pd.DataFrame, observed: pd.DataFrame)
     band = 3 * np.sqrt(0.15 * 0.85 / max(n, 1))  # sampling slack around the 10-20% target band
     add("HRD_Score", f"P(>={HRD_THRESHOLD})", None, (oracle["HRD_Score"] >= HRD_THRESHOLD).mean(), 0,
         round(0.10 - band, 4), round(0.20 + band, 4))
-    for k, t in enumerate(cfg.target_figo, start=1):
-        add("FIGO_Stage", f"P({k})", t, (oracle["FIGO_Stage"] == k).mean(), _tol_p(t, n))
+    if cfg.version == "v1":
+        for k, t in enumerate(cfg.target_figo, start=1):
+            add("FIGO_Stage", f"P({k})", t, (oracle["FIGO_Stage"] == k).mean(), _tol_p(t, n))
+    else:
+        _v2_marginals(cfg, oracle, n, add, rows)
     if cfg.missingness_mode != "none":
         add("Panel_Ordered", "P(not ordered)", cfg.target_missing_rate, (oracle["Panel_Ordered"] == 0).mean(),
             cfg.missing_rate_tolerance)
@@ -105,6 +108,57 @@ def marginal_table(cfg: SimConfig, oracle: pd.DataFrame, observed: pd.DataFrame)
     return pd.DataFrame(rows)
 
 
+def _v2_marginals(cfg: SimConfig, oracle: pd.DataFrame, n: int, add, rows: list) -> None:
+    from .config import CA125_CUTOFF, FIGO2018_LABELS, NODE_LEVELS, PDL1_LEVELS, SCC_AG_CUTOFF, T_LOCAL_LABELS
+    for k, t in enumerate(cfg.target_t_local):
+        add("T_local_extent", f"P({T_LOCAL_LABELS[k]})", t, (oracle["T_local_extent"] == k).mean(), _tol_p(t, n))
+    for k, lbl in FIGO2018_LABELS.items():  # realised FIGO 2018 shares: implied by T and nodes, not a target
+        rows.append(dict(variable="FIGO_Stage", statistic=f"P({lbl}) [implied]", target=None,
+                         realised=round(float((oracle["FIGO_Stage"] == k).mean()), 4), tolerance=None,
+                         checked=False, ok=None))
+    f, nd, T = oracle["FIGO_Stage"], oracle["Node_Status"], oracle["T_local_extent"]
+    rule = np.where(T == 4, 8, np.where(nd == 2, 7, np.where(nd == 1, 6, f)))
+    add("FIGO_Stage", "FIGO 2018 rule violations (IIIC iff nodes unless IVA) [must be 0]", 0.0,
+        float((rule != f).mean() + ((nd == 0) & f.isin([6, 7])).mean()), 0.0)
+    add("FIGO_Stage", "P(IB3/IIA2 with size<=4 cm & N0) [must be 0]", 0.0,
+        float((f.isin([1, 2]) & (oracle["Tumor_Size_cm"] <= 4.0) & (nd == 0)).mean()), 0.0)
+    for k, t in enumerate(cfg.target_nodes):
+        add("Node_Status", f"P({NODE_LEVELS[k]})", t, (nd == k).mean(), _tol_p(t, n))
+    for k, t in enumerate(cfg.target_pdl1):
+        add("PD_L1_CPS", f"P({PDL1_LEVELS[k]})", t, (oracle["PD_L1_CPS"] == k).mean(), _tol_p(t, n))
+    rel = lambda med, sd: max(0.06, 3 * 1.2533 * sd / np.sqrt(max(n, 1))) * med  # noqa: E731  (median SE)
+    add("Tumor_Size_cm", "median", cfg.target_size_median, oracle["Tumor_Size_cm"].median(),
+        rel(cfg.target_size_median, cfg.size_log_sd))
+    add("SCC_Ag", "median (ng/mL)", cfg.target_scc_median, oracle["SCC_Ag"].median(),
+        rel(cfg.target_scc_median, cfg.scc_log_sd))
+    rows.append(dict(variable="SCC_Ag", statistic=f"P(>{SCC_AG_CUTOFF}) in SCC [implied]", target=None,
+                     realised=round(float((oracle.loc[oracle["Histology"] == "SCC", "SCC_Ag"] > SCC_AG_CUTOFF).mean()), 4),
+                     tolerance=None, checked=False, ok=None))
+    add("CA125", "median (U/mL)", cfg.target_ca125_median, oracle["CA125"].median(),
+        max(1.5, rel(cfg.target_ca125_median, cfg.ca125_log_sd)))
+    rows.append(dict(variable="CA125", statistic=f"P(>{CA125_CUTOFF:g}) [implied]", target=None,
+                     realised=round(float((oracle["CA125"] > CA125_CUTOFF).mean()), 4), tolerance=None,
+                     checked=False, ok=None))
+    hpvpos = oracle["HPV_Genotype"] != "Negative"
+    for lbl, m, t in (("HPV+", hpvpos, cfg.p_p16_hpvpos), ("HPV-", ~hpvpos, cfg.p_p16_hpvneg)):
+        if m.sum() > 0:
+            add("p16_IHC", f"P(p16+|{lbl})", t, oracle.loc[m, "p16_IHC"].mean(), _tol_p(t, m.sum()))
+    era = oracle["Diagnosis_Year"] >= cfg.ici_year
+    if cfg.missingness_mode in ("MAR", "MNAR"):
+        add("PDL1_Ordered", f"P(tested|year>={cfg.ici_year})", cfg.target_pdl1_tested_era,
+            oracle.loc[era, "PDL1_Ordered"].mean(), _tol_p(cfg.target_pdl1_tested_era, era.sum()))
+        rows.append(dict(variable="PDL1_Ordered", statistic=f"P(tested|year<{cfg.ici_year}) [implied]", target=None,
+                         realised=round(float(oracle.loc[~era, "PDL1_Ordered"].mean()), 4), tolerance=None,
+                         checked=False, ok=None))
+    elif cfg.missingness_mode == "MCAR":
+        add("PDL1_Ordered", "P(tested)", cfg.target_pdl1_tested_mcar, oracle["PDL1_Ordered"].mean(),
+            _tol_p(cfg.target_pdl1_tested_mcar, n))
+    add("Brachytherapy", "P(delivered)", cfg.target_brachy, oracle["Brachytherapy"].mean(), _tol_p(cfg.target_brachy, n))
+    add("OTT_over_56d", "P(OTT>56d)", cfg.target_ott, oracle["OTT_over_56d"].mean(), _tol_p(cfg.target_ott, n))
+    add("Cisplatin_Cycles", "mean", cfg.target_cis_mean, oracle["Cisplatin_Cycles"].mean(),
+        max(0.05, 3 * 1.2 / np.sqrt(max(n, 1))))
+
+
 # ------------------------------------------------------------- design matrices for tests
 def term_columns(spec: NodeSpec, data: dict[str, np.ndarray]) -> tuple[np.ndarray, list[tuple[str, ...]]]:
     pa = ParentView(spec.name, data, spec.parents)
@@ -121,24 +175,40 @@ def term_columns(spec: NodeSpec, data: dict[str, np.ndarray]) -> tuple[np.ndarra
     return X, owners
 
 
+#: v2 nodes encoded on the log scale (log-normal labs and tumour size).
+LOG_ENCODED = ("Tumor_Size_cm", "SCC_Ag", "CA125")
+
+
 def encode(name: str, x: np.ndarray) -> np.ndarray:
     if name in ("HPV_Genotype", "Histology", "Treatment"):
         K = int(x.max()) + 1
         return np.eye(max(K, 2))[x.astype(int)][:, 1:]
+    if name == "FIGO_Stage" and np.nanmax(x) > 4:  # v2 FIGO 2018 (8 non-monotone levels): one-hot
+        return np.eye(9)[np.asarray(x).astype(int)][:, 2:]
+    if name in ("Node_Status", "PD_L1_CPS"):
+        return np.eye(3)[np.asarray(x).astype(int)][:, 1:]
+    if name in LOG_ENCODED:
+        return np.log(np.asarray(x, float)).reshape(-1, 1)
     return np.asarray(x, float).reshape(-1, 1)
 
 
 def family_of(spec: NodeSpec) -> tuple[str, int | None]:
     return {
         "bernoulli": ("binomial", None), "multinomial": ("multinomial", len(spec.levels or ())),
-        "treatment": ("multinomial", 3), "ordinal": ("ordinal", 4), "negbin": ("poisson", None),
+        "treatment": ("multinomial", 3), "ordinal": ("ordinal", len(spec.levels or (1, 2, 3, 4))),
+        "negbin": ("poisson", None), "figo2018": ("multinomial", 8), "lognormal": ("gaussian", None),
+        "binomial6": ("gaussian", None),
         "gaussian": ("gaussian", None), "normal_root": ("gaussian", None), "age_root": ("gaussian", None),
         "year_root": ("gaussian", None),
     }.get(spec.kind, (None, None))
 
 
 def _y_for(spec: NodeSpec, y: np.ndarray) -> np.ndarray:
-    return y - 1 if spec.kind == "ordinal" else y
+    if spec.kind in ("ordinal", "figo2018"):
+        return y - spec.levels[0]
+    if spec.kind == "lognormal":
+        return np.log(y)
+    return y
 
 
 # ----------------------------------------------------------------- 2. faithfulness
@@ -234,6 +304,9 @@ def mnar_check(cohort) -> dict:
             encode("Histology", d["Histology"])]
     if "Hemoglobin" in d:
         cols.append(encode("Hemoglobin", d["Hemoglobin"]))
+    for v in ("Tumor_Size_cm", "Node_Status", "SCC_Ag", "CA125", "p16_IHC"):  # v2 baseline work-up
+        if v in d:
+            cols.append(encode(v, d[v]))
     Xo = np.column_stack(cols)
     stat, p = stats.lrt("binomial", y, np.column_stack([Xo, d["BRCA1_2"]]), Xo)
     _, b = stats.logistic_loglik(np.column_stack([Xo, d["BRCA1_2"]]), y)
@@ -258,24 +331,25 @@ def oracle_ceilings(cohort) -> dict:
     out = {"a_bayes_optimal_with_U": {"auroc": stats.auroc(y[te], d["p_Response"][te]),
                                       "ece": stats.ece(y[te], d["p_Response"][te])}}
     pa = ParentView("Response", d, spec.parents)
+    from .missingness import mask_map
     cols, cols_miss = [], []
-    panel = d["Panel_Ordered"].astype(float)
+    masks = mask_map(cohort.cfg)
     for t in spec.terms:
         if "U_access" in t.parents:
             continue
         v = t.value(pa)
         cols.append(v)
-        if set(t.parents) & set(GENOMIC_COLUMNS):
-            cols_miss.append(np.where(panel == 1, v, 0.0))
-        else:
-            cols_miss.append(v)
-    cols_miss.append(panel)
+        for ind, mcols in masks.items():
+            if set(t.parents) & set(mcols):
+                v = np.where(d[ind] == 1, v, 0.0)
+        cols_miss.append(v)
+    cols_miss += [d[ind].astype(float) for ind in masks]
     for key, X in (("b_true_observed_parents_complete", np.column_stack(cols)),
                    ("c_true_observed_parents_with_missingness", np.column_stack(cols_miss))):
         p = stats.predict_logistic(X[~te], y[~te], X[te])
         out[key] = {"auroc": stats.auroc(y[te], p), "ece": stats.ece(y[te], p)}
     out["note"] = ("50/50 random split; (b)/(c) are logistic fits on the true observed-parent features "
-                   "(U omitted); (c) zeroes genomic features when Panel_Ordered=0 and adds the indicator")
+                   "(U omitted); (c) zeroes tested features when their indicator is 0 and adds the indicators")
     return out
 
 
@@ -292,10 +366,12 @@ def discretise_for_ci(cohort) -> tuple[np.ndarray, list[str]]:
             x = np.digitize(x, [2015, 2018, 2021])
         elif v == "HRD_Score":
             x = np.digitize(x, [15, 25, HRD_THRESHOLD])
-        elif v in ("Hemoglobin", "Time_to_Relapse"):
+        elif v in ("Hemoglobin", "Time_to_Relapse", "Tumor_Size_cm", "SCC_Ag", "CA125"):
             x = np.digitize(x, np.quantile(x, [0.25, 0.5, 0.75]))
         elif v == "FIGO_Stage":
             x = x - 1
+        elif v == "Cisplatin_Cycles":
+            x = np.digitize(x, [4, 5, 6])
         cols.append(x.astype(int))
     return np.column_stack(cols).astype(float), names
 

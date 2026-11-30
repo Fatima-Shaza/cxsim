@@ -12,7 +12,8 @@ import pandas as pd
 def run_name(cohort) -> str:
     c = cohort.cfg
     rate = c.target_missing_rate if c.missingness_mode != "none" else 0.0
-    return f"{c.cohort}_n{c.n}_{c.missingness_mode}_r{rate:.2f}_es{c.effect_scale:g}_seed{c.seed}"
+    v = "" if c.version == "v1" else f"{c.version}_"
+    return f"{v}{c.cohort}_n{c.n}_{c.missingness_mode}_r{rate:.2f}_es{c.effect_scale:g}_seed{c.seed}"
 
 
 def _jsonable(o):
@@ -65,8 +66,12 @@ def write_cohort(cohort, out_root: str | Path, validation: dict | None = None, n
     write_json(out / "tiers.json", {
         "tiers": {v: gt.tiers[v] for v in allv},
         "observed": obs, "latent": gt.latents,
-        "order": ["L (latent)", "0 baseline/germline", "1 viral exposure", "2 somatic & pathway",
-                  "3 clinical phenotype, ordering indicator, treatment, outcome"],
+        "order": (["L (latent)", "0 baseline/germline", "1 viral exposure", "2 somatic & pathway",
+                   "3 clinical phenotype, ordering indicator, treatment, outcome"] if cohort.cfg.version == "v1" else
+                  ["L (latent)", "0 baseline (age, year)", "1 viral exposure", "2 tumour biology (somatic, IHC)",
+                   "3 baseline clinical work-up and test-ordered indicators", "4 treatment decision",
+                   "5 treatment delivery", "6 outcome"]),
+        "benchmark_version": cohort.cfg.version,
         "rule": "no edge may point from a higher tier to a lower tier; within-tier edges are allowed",
     })
     meta = dict(cohort.metadata)

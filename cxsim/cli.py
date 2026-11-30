@@ -5,6 +5,7 @@ Examples
 python -m cxsim generate --n 4000 --seed 1 --missing MNAR --rate 0.4 --out runs/
 python -m cxsim generate --n 4000 --seed 1 --external --out runs/          # + tcga_like and mechanism cohorts
 python -m cxsim generate --small 150 --seed 1 --out runs/                  # HRD/BRCA side project
+python -m cxsim generate --version v2 --n 4000 --seed 1 --out runs/        # benchmark v2 (clinical work-up)
 python -m cxsim suite --out runs/suite --workers 8                        # 10 seeds x full grid
 python -m cxsim score --run runs/fudan_n4000_MNAR_r0.40_es1_seed1 --learned my_pag.csv --kind pag --format causallearn
 python -m cxsim compare-real --synthetic runs/<run>/observed.csv --real tcga_cesc.tsv
@@ -16,15 +17,16 @@ import json
 import sys
 import warnings
 
-from .config import MISSINGNESS_MODES, SimConfig
+from .config import MISSINGNESS_MODES, SimConfig, config_for_version
 
 
 def _cfg_from_args(a: argparse.Namespace) -> SimConfig:
     if a.small is not None:
         from .cohort import small_cohort_config
-        cfg = small_cohort_config(a.small, a.seed)
+        cfg = small_cohort_config(a.small, a.seed, version=a.version)
     else:
-        cfg = SimConfig(n=a.n, seed=a.seed, missingness_mode=a.missing, target_missing_rate=a.rate)
+        cfg = config_for_version(a.version, n=a.n, seed=a.seed, missingness_mode=a.missing,
+                                 target_missing_rate=a.rate)
     return cfg.replace(effect_scale=a.effect_scale, simulate_survival=a.survival,
                        parpi_benefit_rule=a.parpi_rule, assert_reversal=not a.no_assert_reversal)
 
@@ -63,9 +65,10 @@ def cmd_generate(a: argparse.Namespace) -> int:
 def cmd_suite(a: argparse.Namespace) -> int:
     from .suite import SuiteSpec, make_benchmark_suite
 
+    base = config_for_version(a.version)
     spec = SuiteSpec(seeds=tuple(range(a.seed_start, a.seed_start + a.seeds)), ns=tuple(a.ns), rates=tuple(a.rates),
                      modes=tuple(a.modes), effect_scales=tuple(a.effect_scales))
-    make_benchmark_suite(a.out, spec, validate=not a.no_validate, baselines=not a.no_baselines,
+    make_benchmark_suite(a.out, spec, base=base, validate=not a.no_validate, baselines=not a.no_baselines,
                          faithfulness_tests=not a.no_faithfulness, external=a.external, workers=a.workers)
     return 0
 
@@ -98,6 +101,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub = p.add_subparsers(dest="cmd", required=True)
 
     g = sub.add_parser("generate", help="generate one cohort (plus optional shifted cohorts) and validate it")
+    g.add_argument("--version", choices=("v1", "v2"), default="v1", help="benchmark model version (default v1)")
     g.add_argument("--n", type=int, default=4000)
     g.add_argument("--seed", type=int, default=1)
     g.add_argument("--missing", choices=MISSINGNESS_MODES, default="MNAR")
@@ -117,6 +121,7 @@ def build_parser() -> argparse.ArgumentParser:
     g.set_defaults(func=cmd_generate)
 
     s = sub.add_parser("suite", help="seeds x grid benchmark suite (mean +- SD)")
+    s.add_argument("--version", choices=("v1", "v2"), default="v1")
     s.add_argument("--out", default="runs/suite")
     s.add_argument("--seeds", type=int, default=10)
     s.add_argument("--seed-start", type=int, default=1)
