@@ -1,0 +1,4 @@
+2 tasks (n20k: 2 runs; jobs ['bng3'])
+[1/2] bng3 v2_fudan_n20000_MNAR_r0.30_es1_seed1 7449s (elapsed 7449s)
+[2/2] bng3 v2_fudan_n20000_MNAR_r0.30_es1_seed10 8372s (elapsed 15821s)
+done: 2 tasks, 0 failures, 15821s
