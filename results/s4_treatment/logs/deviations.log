@@ -1,0 +1,3 @@
+2026-12-01T06:50:17Z N=20k arm (prereg §3, §6.7) dropped on user instruction; the bn_g3 N=20k probe was killed before completing; no N=20k fit results exist.
+2026-12-01T06:51:15Z REVERSED on user instruction: N=20k arm reinstated. Probe restarted on the 26th worker; full N=20k grid queued to start when the primary grid finishes.
+2026-12-01T08:56:37Z 3h rule check: N=20k bn_g3 probe (MNAR_r0.30_es1_seed1) fit took 7449 s (2.07 h) < 3 h; bn_g3 RETAINED in the N=20k arm, no change.

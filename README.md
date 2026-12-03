@@ -169,8 +169,112 @@ SHA-256 of every source file, the suite grid and the PAG-verification summary, a
 Compare results only across runs with the same version and config hash. A test fails if the default config drifts
 from the frozen hash. Any change to the model is v2.
 
+## Benchmark v2 (clinical work-up and treatment delivery)
+
+v2 adds the routine work-up of locally advanced cervical cancer and treatment-delivery quality on top of every
+v1 mechanism. v1 is untouched. `SimConfig()` keeps hash `d7feaefda1efd552`, and v1 cohorts are byte-identical to
+`benchmark-v1` (a test checks the checksums). v2 is `cxsim.config.SimConfigV2` (hash `22b5f79b11711df6`, frozen in
+`FROZEN_CONFIG_HASH_V2` and `BENCHMARK_V2.json`).
+
+```bash
+python -m cxsim generate --version v2 --n 4000 --seed 1 --out runs/            # -> runs/v2_fudan_n4000_MNAR_r0.40_es1_seed1/
+python -m cxsim generate --version v2 --n 4000 --seed 1 --external --out runs/ # + tcga_like and mechanism cohorts
+python -m cxsim suite --version v2 --out runs/suite_v2
+```
+
+Python: `cxsim.generate(cxsim.v2_config(n=4000, seed=1))`. Shifts, survival, missingness modes, `effect_scale`,
+`parpi_benefit_rule`, `include_hemoglobin` and the small HRD/BRCA cohort (`small_cohort_config(n, version="v2")`)
+all work as in v1.
+
+**Tiers (time order).** L `U_access` → 0 `Age`, `Diagnosis_Year` → 1 HPV → 2 tumour biology (v1 genes, HRD,
+`p16_IHC`, `PD_L1_CPS`) → 3 baseline work-up and test-ordered indicators → 4 `Treatment` → 5 treatment delivery →
+6 `Response` (+ survival). v1 put everything clinical in tier 3. v2 splits it so learners receive the real time order.
+
+**New nodes** (coefficients in `SimConfigV2`, each marked `# TODO verify`):
+
+| node | tier | type | parents | children | notes |
+|---|---|---|---|---|---|
+| `p16_IHC` | 2 | binary | HPV_Genotype | none | near-deterministic HPV surrogate: P(p16+ \| HPV+) 0.97, P(p16+ \| HPV−) 0.25 |
+| `PD_L1_CPS` | 2 | ordinal 0/1/2 = CPS <1 / 1–9 / ≥10 | HPV_Genotype, Histology | Treatment, Response (modifier) | lower in adeno and HPV-negative tumours; **masked unless `PDL1_Ordered`** |
+| `Tumor_Size_cm` | 3 | log-normal, median 5 cm | Histology, U_access | Node_Status, FIGO, SCC_Ag, CA125, Response | MRI maximal diameter |
+| `Node_Status` | 3 | ordinal 0/1/2 = none / pelvic / para-aortic (52/36/12%) | Tumor_Size_cm, Histology | FIGO, SCC_Ag, CA125, Response | MRI/PET-CT |
+| `FIGO_Stage` | 3 | **FIGO 2018**, 1–8 = IB3, IIA2, IIB, IIIA, IIIB, IIIC1, IIIC2, IVA | Tumor_Size_cm, Node_Status, HPV_Genotype, Histology, U_access | SCC_Ag, Panel/PD-L1 ordering (MAR), Treatment, Response | replaces the v1 4-level stage (below) |
+| `SCC_Ag` | 3 | log-normal ng/mL, median 3.5 (cut-off 1.5) | Histology, Tumor_Size_cm, Node_Status, FIGO_Stage | Response | much lower in adeno; about 80% of SCC above 1.5 |
+| `CA125` | 3 | log-normal U/mL, median 14 (cut-off 35) | Histology, Tumor_Size_cm, Node_Status | none | raised mainly in adeno |
+| `PDL1_Ordered` | 3 | binary test indicator | MCAR: none · MAR: Year, FIGO · MNAR: Year, U_access | Treatment | 65% tested in the ICI era, about 9% before |
+| `Brachytherapy` | 5 | binary, 85% | Diagnosis_Year, U_access | Response | +0.9 log-odds |
+| `Cisplatin_Cycles` | 5 | Binomial(6), mean 4.6 | Age, U_access, Hemoglobin | Response | +0.12 per cycle |
+| `OTT_over_56d` | 5 | binary, 30% | Age, U_access, Hemoglobin | Response | −0.45 log-odds |
+
+**FIGO 2018.** A local-extent T category (T1b3/T2a2, T2b, T3a, T3b, T4a: `T_local_extent` in `full_oracle.csv`)
+is drawn from a proportional-odds model on size, HPV, histology and `U_access`. Then: IVA if T4a; else IIIC2 if
+para-aortic nodes; else IIIC1 if pelvic nodes; else IB3/IIA2 (size-dependent split), IIB, IIIA, IIIB. A
+T1b3/T2a2 tumour ≤ 4 cm without nodes is not locally advanced (IB2/IIA1), so it moves to T2b. This scope rule is
+structural, not selection. Realised shares at N=4000: IB3 5%, IIA2 3%, IIB 31%, IIIA 2%, IIIB 8%, IIIC1 33%,
+IIIC2 11%, IVA 6%. Linear predictors use a severity score of the stage (`cxsim.scm_v2.FIGO_SEVERITY`).
+
+**Changed mechanisms vs v1.**
+* The ICI effect is modified mainly by PD-L1: +0.05 log-odds if CPS < 1, +0.50 if CPS 1–9, +0.65 if ≥ 10, plus
+  +0.10 if HPV integrated. In v1 integration was the only modifier (+0.3).
+* Treatment also uses the *observed* PD-L1 (tested and CPS ≥ 1 → more ICI), as HRD is used for PARPi.
+* Response gains FIGO severity, para-aortic nodes, tumour size, log SCC-Ag, brachytherapy, OTT and cisplatin cycles.
+* ICI uptake is trial-era low: P(ICI | year ≥ 2021) = 0.08 (v1: 0.30). That is about 90 ICI patients per 4,000.
+* PARPi + CCRT is kept as a **hypothetical, trial-only** arm with a known heterogeneous effect. It is not a standard
+  of care in cervical cancer.
+* Delivery nodes do not depend on `Treatment`, so `potential_outcomes.csv` (do(Treatment), delivery held fixed)
+  is exact. Treatment-induced changes in delivery (e.g. add-on toxicity → fewer cisplatin cycles) are not modelled.
+
+**Masking.** Genomic columns are NaN where `Panel_Ordered = 0` (as v1). `PD_L1_CPS` is NaN where `PDL1_Ordered = 0`.
+`metadata.json` has a `v2` block with the level codes and testing rates by era.
+
+**Validation.** The checks in sections 1–8 run unchanged, with v2 rows added to the marginal table: T-extent, nodes,
+PD-L1, size, SCC-Ag, CA-125 and p16 targets, testing rate, delivery rates, and two must-be-0 FIGO rule checks.
+Faithfulness tests use multinomial for FIGO 2018, log scale for the log-normal labs, and one-hot coding for
+FIGO/nodes/PD-L1 as conditioning variables. The MNAR check also conditions on the v2 baseline work-up.
+
+### v2 trade-offs (read before comparing with v1)
+
+* **Finite-sample ICI reversal.** With realistic ICI uptake, the naive ICI difference rests on about 90 patients.
+  To compensate, ICI confounding by indication is stronger than in v1 (`b_u_ici` −1.75, `b_figo_ici` 1.40).
+  Over 20 seeds at N=4000 the sample reversal holds in 100% of seeds at effect_scale 1.0 and about 75% at 0.5
+  (v1: 95%). With the v1 slopes it was 60% at 0.5. The SCM-level reversal, which is asserted, holds in every
+  configuration.
+* **Positivity.** About 370 of the ~1,090 ICI-era patients have 0 < P(ICI) < 0.01 (`metadata.positivity`).
+  This is expected with an 8% trial arm. ICI-effect estimators should report overlap.
+* **Edge detectability.** At N=4000 (seed 1) the edges not detected at α = 0.01 are `PD_L1_CPS→Response` (a modifier
+  that matters only in the ~2% of patients given ICI), `HPV_Genotype→FIGO_Stage` (nodal IIIC hides the T signal in
+  about 48% of patients), `Histology→Response` (largely carried by SCC-Ag, which is much lower in adeno) and the v1
+  weak edge `Age→Response`. `Treatment→Response` is borderline (p ≈ 0.01) because ICI is rare and the PARPi benefit
+  applies only to HRD-high tumours. All of these are listed in `validation.json → undetected_edges`.
+* **Benchmark difficulty.** v2 has 28 observed nodes against 18 in v1, and 45 bidirected ADMG edges against 10 (29 ↔ in the v2 MAG), because
+  `U_access` also drives size, delivery and PD-L1 testing. Baseline scores are therefore not comparable across
+  versions. See the table below.
+
+Baselines from the built-in validation (complete oracle data, discretised, G² test, α = 0.01, tier knowledge).
+Mean ± SD over seeds 1–5, N = 4000, MNAR 0.4, effect_scale 1:
+
+| metric | v1 | v2 |
+|---|---|---|
+| observed nodes / directed ADMG edges / bidirected ADMG edges | 18 / 29 / 10 | 28 / 59 / 45 |
+| ICI-treated patients / ICI-era patients with ps < 0.01 | 328 / 28 | 85 / 383 |
+| PC SHD vs CPDAG | 23.4 ± 2.3 | 44.6 ± 3.1 |
+| PC skeleton F1 | 0.63 ± 0.07 | 0.64 ± 0.03 |
+| PC orientation F1 | 0.50 ± 0.11 | 0.53 ± 0.04 |
+| PC rare-gene F1 | 0.62 ± 0.21 | 0.59 ± 0.20 |
+| FCI SHD vs tiered PAG | 34.4 ± 1.7 | 90.0 ± 1.9 |
+| FCI skeleton F1 | 0.59 ± 0.05 | 0.48 ± 0.02 |
+| FCI arrowhead F1 | 0.81 ± 0.05 | 0.85 ± 0.01 |
+| FCI tail F1 | 0.48 ± 0.08 | 0.36 ± 0.04 |
+| FCI bidirected recall (PAG-identified ↔) | 0.80 ± 0.45 | 0.02 ± 0.03 |
+| FCI rare-gene F1 | 0.40 ± 0.15 | 0.46 ± 0.17 |
+
+v2 latent structure is much harder: FCI recovers almost none of the 20 PAG-identified ↔ edges, because most of them
+join `U_access` children that are also linked by directed edges or sit next to near-deterministic nodes (FIGO).
+Treat bidirected recall in v2 as headroom, not as a value comparable to v1.
+
 ## Layout
 
-`config.py` (all numbers) · `scm.py` (node specs, sampling, calibration, potential outcomes) · `missingness.py`
+`config.py` (all numbers; `SimConfigV2` for v2) · `scm.py` (node specs, sampling, calibration, potential outcomes) ·
+`scm_v2.py` (v2 node specs) · `missingness.py`
 · `graph.py` (projection, MAG, PAG, CPDAG, witnesses) · `groundtruth.py` · `cohort.py` (generators, shifts) ·
 `io.py` · `validate.py` · `stats.py` · `score.py` · `realdata.py` · `suite.py` · `cli.py`.

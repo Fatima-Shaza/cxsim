@@ -1,0 +1,26 @@
+20/480 runs, 102s, 0 failures
+40/480 runs, 1483s, 0 failures
+60/480 runs, 1958s, 0 failures
+80/480 runs, 2865s, 0 failures
+100/480 runs, 3645s, 0 failures
+120/480 runs, 3910s, 0 failures
+140/480 runs, 4131s, 0 failures
+160/480 runs, 4274s, 0 failures
+180/480 runs, 4375s, 0 failures
+200/480 runs, 4554s, 0 failures
+220/480 runs, 4876s, 0 failures
+240/480 runs, 5003s, 0 failures
+260/480 runs, 5092s, 0 failures
+280/480 runs, 5188s, 0 failures
+300/480 runs, 5256s, 0 failures
+320/480 runs, 5330s, 0 failures
+340/480 runs, 5443s, 0 failures
+360/480 runs, 5520s, 0 failures
+380/480 runs, 5561s, 0 failures
+400/480 runs, 5594s, 0 failures
+420/480 runs, 5632s, 0 failures
+440/480 runs, 5670s, 0 failures
+460/480 runs, 5705s, 0 failures
+480/480 runs, 6515s, 1 failures
+done: 46824 rows, 1 failures, 6517s
+exit 0

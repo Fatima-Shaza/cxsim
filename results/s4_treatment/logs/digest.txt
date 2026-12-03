@@ -1,0 +1,826 @@
+## headline
+ {
+ "claim_verdict": "mixed",
+ "primary_families": {
+  "bn_g3 PARPi es1.0": "not testable",
+  "bn_g3 PARPi es0.5": "not testable",
+  "bn_g3 ICI es1.0": "mixed",
+  "bn_g3 ICI es0.5": "mixed"
+ }
+}
+
+## families (E1 + E3)
+endpoint    armset         method   arm  es       verdict  n_testable                                                                                                                                                               cells
+      E1   primary          bn_g3 PARPi 1.0  not testable           2                                  MCAR0.3:not testable, MCAR0.5:not supported, MAR0.3:not testable, MAR0.5:not supported, MNAR0.3:not testable, MNAR0.5:not testable
+      E1   primary          bn_g3 PARPi 0.5  not testable           2                                  MCAR0.3:not testable, MCAR0.5:not testable, MAR0.3:not supported, MAR0.5:not supported, MNAR0.3:not testable, MNAR0.5:not testable
+      E1   primary          bn_g3   ICI 1.0         mixed           6                                            MCAR0.3:supported, MCAR0.5:supported, MAR0.3:supported, MAR0.5:partially supported, MNAR0.3:supported, MNAR0.5:supported
+      E1   primary          bn_g3   ICI 0.5         mixed           6            MCAR0.3:not supported, MCAR0.5:not supported, MAR0.3:partially supported, MAR0.5:not supported, MNAR0.3:partially supported, MNAR0.5:partially supported
+      E1   primary          bn_g1 PARPi 1.0  not testable           2                                  MCAR0.3:not testable, MCAR0.5:not supported, MAR0.3:not testable, MAR0.5:not supported, MNAR0.3:not testable, MNAR0.5:not testable
+      E1   primary          bn_g1 PARPi 0.5  not testable           2                                  MCAR0.3:not testable, MCAR0.5:not testable, MAR0.3:not supported, MAR0.5:not supported, MNAR0.3:not testable, MNAR0.5:not testable
+      E1   primary          bn_g1   ICI 1.0 not supported           6                              MCAR0.3:not supported, MCAR0.5:not supported, MAR0.3:not supported, MAR0.5:not supported, MNAR0.3:not supported, MNAR0.5:not supported
+      E1   primary          bn_g1   ICI 0.5         mixed           6                  MCAR0.3:not supported, MCAR0.5:not supported, MAR0.3:not supported, MAR0.5:not supported, MNAR0.3:partially supported, MNAR0.5:partially supported
+      E1   primary        aipw_mi PARPi 1.0  not testable           2                                  MCAR0.3:not testable, MCAR0.5:not supported, MAR0.3:not testable, MAR0.5:not supported, MNAR0.3:not testable, MNAR0.5:not testable
+      E1   primary        aipw_mi PARPi 0.5  not testable           2                                  MCAR0.3:not testable, MCAR0.5:not testable, MAR0.3:not supported, MAR0.5:not supported, MNAR0.3:not testable, MNAR0.5:not testable
+      E1   primary        aipw_mi   ICI 1.0 not supported           6                              MCAR0.3:not supported, MCAR0.5:not supported, MAR0.3:not supported, MAR0.5:not supported, MNAR0.3:not supported, MNAR0.5:not supported
+      E1   primary        aipw_mi   ICI 0.5 not supported           6                              MCAR0.3:not supported, MCAR0.5:not supported, MAR0.3:not supported, MAR0.5:not supported, MNAR0.3:not supported, MNAR0.5:not supported
+      E1   primary       gcomp_mi PARPi 1.0  not testable           2                                  MCAR0.3:not testable, MCAR0.5:not supported, MAR0.3:not testable, MAR0.5:not supported, MNAR0.3:not testable, MNAR0.5:not testable
+      E1   primary       gcomp_mi PARPi 0.5  not testable           2                                  MCAR0.3:not testable, MCAR0.5:not testable, MAR0.3:not supported, MAR0.5:not supported, MNAR0.3:not testable, MNAR0.5:not testable
+      E1   primary       gcomp_mi   ICI 1.0 not supported           6                              MCAR0.3:not supported, MCAR0.5:not supported, MAR0.3:not supported, MAR0.5:not supported, MNAR0.3:not supported, MNAR0.5:not supported
+      E1   primary       gcomp_mi   ICI 0.5 not supported           6                              MCAR0.3:not supported, MCAR0.5:not supported, MAR0.3:not supported, MAR0.5:not supported, MNAR0.3:not supported, MNAR0.5:not supported
+      E1   primary      aipw_mind PARPi 1.0  not testable           2                                  MCAR0.3:not testable, MCAR0.5:not supported, MAR0.3:not testable, MAR0.5:not supported, MNAR0.3:not testable, MNAR0.5:not testable
+      E1   primary      aipw_mind PARPi 0.5  not testable           2                                  MCAR0.3:not testable, MCAR0.5:not testable, MAR0.3:not supported, MAR0.5:not supported, MNAR0.3:not testable, MNAR0.5:not testable
+      E1   primary      aipw_mind   ICI 1.0 not supported           6                              MCAR0.3:not supported, MCAR0.5:not supported, MAR0.3:not supported, MAR0.5:not supported, MNAR0.3:not supported, MNAR0.5:not supported
+      E1   primary      aipw_mind   ICI 0.5 not supported           6                              MCAR0.3:not supported, MCAR0.5:not supported, MAR0.3:not supported, MAR0.5:not supported, MNAR0.3:not supported, MNAR0.5:not supported
+      E1   primary        aipw_cc PARPi 1.0  not testable           2                                  MCAR0.3:not testable, MCAR0.5:not supported, MAR0.3:not testable, MAR0.5:not supported, MNAR0.3:not testable, MNAR0.5:not testable
+      E1   primary        aipw_cc PARPi 0.5  not testable           2                                  MCAR0.3:not testable, MCAR0.5:not testable, MAR0.3:not supported, MAR0.5:not supported, MNAR0.3:not testable, MNAR0.5:not testable
+      E1   primary        aipw_cc   ICI 1.0 not supported           6                              MCAR0.3:not supported, MCAR0.5:not supported, MAR0.3:not supported, MAR0.5:not supported, MNAR0.3:not supported, MNAR0.5:not supported
+      E1   primary        aipw_cc   ICI 0.5         mixed           6                  MCAR0.3:not supported, MCAR0.5:partially supported, MAR0.3:not supported, MAR0.5:not supported, MNAR0.3:partially supported, MNAR0.5:not supported
+      E1   primary  aipw_complete PARPi 1.0  not testable           2                                  MCAR0.3:not testable, MCAR0.5:not supported, MAR0.3:not testable, MAR0.5:not supported, MNAR0.3:not testable, MNAR0.5:not testable
+      E1   primary  aipw_complete PARPi 0.5  not testable           2                                  MCAR0.3:not testable, MCAR0.5:not testable, MAR0.3:not supported, MAR0.5:not supported, MNAR0.3:not testable, MNAR0.5:not testable
+      E1   primary  aipw_complete   ICI 1.0 not supported           6                              MCAR0.3:not supported, MCAR0.5:not supported, MAR0.3:not supported, MAR0.5:not supported, MNAR0.3:not supported, MNAR0.5:not supported
+      E1   primary  aipw_complete   ICI 0.5 not supported           6                              MCAR0.3:not supported, MCAR0.5:not supported, MAR0.3:not supported, MAR0.5:not supported, MNAR0.3:not supported, MNAR0.5:not supported
+      E1   primary bn_g1_complete PARPi 1.0  not testable           2                                  MCAR0.3:not testable, MCAR0.5:not supported, MAR0.3:not testable, MAR0.5:not supported, MNAR0.3:not testable, MNAR0.5:not testable
+      E1   primary bn_g1_complete PARPi 0.5  not testable           2                                  MCAR0.3:not testable, MCAR0.5:not testable, MAR0.3:not supported, MAR0.5:not supported, MNAR0.3:not testable, MNAR0.5:not testable
+      E1   primary bn_g1_complete   ICI 1.0 not supported           6                              MCAR0.3:not supported, MCAR0.5:not supported, MAR0.3:not supported, MAR0.5:not supported, MNAR0.3:not supported, MNAR0.5:not supported
+      E1   primary bn_g1_complete   ICI 0.5 not supported           6                              MCAR0.3:not supported, MCAR0.5:not supported, MAR0.3:not supported, MAR0.5:not supported, MNAR0.3:not supported, MNAR0.5:not supported
+      E1  outY_MAR   aipw_mi_ipcw PARPi 1.0  not testable           2                                  MCAR0.3:not testable, MCAR0.5:not supported, MAR0.3:not testable, MAR0.5:not supported, MNAR0.3:not testable, MNAR0.5:not testable
+      E1  outY_MAR   aipw_mi_ipcw   ICI 1.0 not supported           6                              MCAR0.3:not supported, MCAR0.5:not supported, MAR0.3:not supported, MAR0.5:not supported, MNAR0.3:not supported, MNAR0.5:not supported
+      E1  outY_MAR      aipw_mi_y PARPi 1.0  not testable           2                                  MCAR0.3:not testable, MCAR0.5:not supported, MAR0.3:not testable, MAR0.5:not supported, MNAR0.3:not testable, MNAR0.5:not testable
+      E1  outY_MAR      aipw_mi_y   ICI 1.0 not supported           6                              MCAR0.3:not supported, MCAR0.5:not supported, MAR0.3:not supported, MAR0.5:not supported, MNAR0.3:not supported, MNAR0.5:not supported
+      E1  outY_MAR          bn_g1 PARPi 1.0  not testable           2                                  MCAR0.3:not testable, MCAR0.5:not supported, MAR0.3:not testable, MAR0.5:not supported, MNAR0.3:not testable, MNAR0.5:not testable
+      E1  outY_MAR          bn_g1   ICI 1.0 not supported           6                              MCAR0.3:not supported, MCAR0.5:not supported, MAR0.3:not supported, MAR0.5:not supported, MNAR0.3:not supported, MNAR0.5:not supported
+      E1 outY_MNAR   aipw_mi_ipcw PARPi 1.0  not testable           2                                  MCAR0.3:not testable, MCAR0.5:not supported, MAR0.3:not testable, MAR0.5:not supported, MNAR0.3:not testable, MNAR0.5:not testable
+      E1 outY_MNAR   aipw_mi_ipcw   ICI 1.0 not supported           6                              MCAR0.3:not supported, MCAR0.5:not supported, MAR0.3:not supported, MAR0.5:not supported, MNAR0.3:not supported, MNAR0.5:not supported
+      E1 outY_MNAR      aipw_mi_y PARPi 1.0  not testable           2                                  MCAR0.3:not testable, MCAR0.5:not supported, MAR0.3:not testable, MAR0.5:not supported, MNAR0.3:not testable, MNAR0.5:not testable
+      E1 outY_MNAR      aipw_mi_y   ICI 1.0 not supported           6                              MCAR0.3:not supported, MCAR0.5:not supported, MAR0.3:not supported, MAR0.5:not supported, MNAR0.3:not supported, MNAR0.5:not supported
+      E1 outY_MNAR          bn_g1 PARPi 1.0  not testable           2                                  MCAR0.3:not testable, MCAR0.5:not supported, MAR0.3:not testable, MAR0.5:not supported, MNAR0.3:not testable, MNAR0.5:not testable
+      E1 outY_MNAR          bn_g1   ICI 1.0 not supported           6                              MCAR0.3:not supported, MCAR0.5:not supported, MAR0.3:not supported, MAR0.5:not supported, MNAR0.3:not supported, MNAR0.5:not supported
+      E1   primary       pci_mnar PARPi 1.0   descriptive           0                                                                                                                          MNAR0.3:not testable, MNAR0.5:not testable
+      E1   primary       pci_mnar PARPi 0.5   descriptive           0                                                                                                                          MNAR0.3:not testable, MNAR0.5:not testable
+      E1   primary       pci_mnar   ICI 1.0   descriptive           2                                                                                                            MNAR0.3:partially supported, MNAR0.5:partially supported
+      E1   primary       pci_mnar   ICI 0.5   descriptive           2                                                                                                            MNAR0.3:partially supported, MNAR0.5:partially supported
+      E3   primary          bn_g3 PARPi 1.0     supported           6                                                      MCAR0.3:supported, MCAR0.5:supported, MAR0.3:supported, MAR0.5:supported, MNAR0.3:supported, MNAR0.5:supported
+      E3   primary          bn_g3 PARPi 0.5     supported           6                                                      MCAR0.3:supported, MCAR0.5:supported, MAR0.3:supported, MAR0.5:supported, MNAR0.3:supported, MNAR0.5:supported
+      E3   primary          bn_g3   ICI 1.0         mixed           3               MCAR0.3:not testable, MCAR0.5:partially supported, MAR0.3:not testable, MAR0.5:partially supported, MNAR0.3:partially supported, MNAR0.5:not testable
+      E3   primary          bn_g3   ICI 0.5         mixed           5 MCAR0.3:partially supported, MCAR0.5:not testable, MAR0.3:partially supported, MAR0.5:partially supported, MNAR0.3:partially supported, MNAR0.5:partially supported
+      E3   primary          bn_g1 PARPi 1.0     supported           6                                                      MCAR0.3:supported, MCAR0.5:supported, MAR0.3:supported, MAR0.5:supported, MNAR0.3:supported, MNAR0.5:supported
+      E3   primary          bn_g1 PARPi 0.5     supported           6                                                      MCAR0.3:supported, MCAR0.5:supported, MAR0.3:supported, MAR0.5:supported, MNAR0.3:supported, MNAR0.5:supported
+      E3   primary          bn_g1   ICI 1.0         mixed           3               MCAR0.3:not testable, MCAR0.5:partially supported, MAR0.3:not testable, MAR0.5:partially supported, MNAR0.3:partially supported, MNAR0.5:not testable
+      E3   primary          bn_g1   ICI 0.5         mixed           5 MCAR0.3:partially supported, MCAR0.5:not testable, MAR0.3:partially supported, MAR0.5:partially supported, MNAR0.3:partially supported, MNAR0.5:partially supported
+      E3   primary        aipw_mi PARPi 1.0         mixed           6                        MCAR0.3:partially supported, MCAR0.5:partially supported, MAR0.3:supported, MAR0.5:partially supported, MNAR0.3:supported, MNAR0.5:supported
+      E3   primary        aipw_mi PARPi 0.5         mixed           6              MCAR0.3:partially supported, MCAR0.5:partially supported, MAR0.3:supported, MAR0.5:partially supported, MNAR0.3:supported, MNAR0.5:partially supported
+      E3   primary        aipw_mi   ICI 1.0         mixed           3               MCAR0.3:not testable, MCAR0.5:partially supported, MAR0.3:not testable, MAR0.5:partially supported, MNAR0.3:partially supported, MNAR0.5:not testable
+      E3   primary        aipw_mi   ICI 0.5         mixed           5 MCAR0.3:partially supported, MCAR0.5:not testable, MAR0.3:partially supported, MAR0.5:partially supported, MNAR0.3:partially supported, MNAR0.5:partially supported
+      E3   primary        aipw_cc PARPi 1.0     supported           6                                                      MCAR0.3:supported, MCAR0.5:supported, MAR0.3:supported, MAR0.5:supported, MNAR0.3:supported, MNAR0.5:supported
+      E3   primary        aipw_cc PARPi 0.5         mixed           6                                            MCAR0.3:supported, MCAR0.5:supported, MAR0.3:supported, MAR0.5:supported, MNAR0.3:supported, MNAR0.5:partially supported
+      E3   primary        aipw_cc   ICI 1.0         mixed           3               MCAR0.3:not testable, MCAR0.5:partially supported, MAR0.3:not testable, MAR0.5:partially supported, MNAR0.3:partially supported, MNAR0.5:not testable
+      E3   primary        aipw_cc   ICI 0.5         mixed           5 MCAR0.3:partially supported, MCAR0.5:not testable, MAR0.3:partially supported, MAR0.5:partially supported, MNAR0.3:partially supported, MNAR0.5:partially supported
+
+## not-testable reasons, primary E1 (all methods share the gate; shown for bn_g3)
+arm    es   not_testable_reason
+ICI    0.5  NaN                    6
+       1.0  NaN                    6
+PARPi  0.5  oracle fails           4
+            NaN                    2
+       1.0  oracle fails           4
+            NaN                    2
+
+## oracle S and p, naive mean, per cell (bn_g3 rows)
+  arm  es mode  rate  mean_truth  mean_naive  S_oracle  p_oracle  mean_est     S  p_holm             verdict
+PARPi 1.0 MCAR   0.3       0.019      -0.265     0.600     0.131    -0.014 0.367     NaN        not testable
+PARPi 1.0 MCAR   0.5       0.019      -0.273     0.600     0.046    -0.005 0.533   0.919       not supported
+PARPi 1.0  MAR   0.3       0.019      -0.264     0.600     0.085    -0.011 0.367     NaN        not testable
+PARPi 1.0  MAR   0.5       0.019      -0.270     0.633     0.040    -0.017 0.400   0.919       not supported
+PARPi 1.0 MNAR   0.3       0.019      -0.257     0.600     0.122    -0.001 0.500     NaN        not testable
+PARPi 1.0 MNAR   0.5       0.019      -0.264     0.567     0.092     0.006 0.500     NaN        not testable
+PARPi 0.5 MCAR   0.3       0.013      -0.074     0.633     0.065    -0.031 0.233     NaN        not testable
+PARPi 0.5 MCAR   0.5       0.013      -0.079     0.600     0.082    -0.025 0.300     NaN        not testable
+PARPi 0.5  MAR   0.3       0.013      -0.077     0.600     0.040    -0.031 0.233   1.000       not supported
+PARPi 0.5  MAR   0.5       0.013      -0.080     0.600     0.044    -0.044 0.167   1.000       not supported
+PARPi 0.5 MNAR   0.3       0.013      -0.073     0.567     0.079    -0.016 0.367     NaN        not testable
+PARPi 0.5 MNAR   0.5       0.013      -0.079     0.633     0.118    -0.023 0.333     NaN        not testable
+  ICI 1.0 MCAR   0.3       0.064      -0.275     0.867     0.000     0.023 0.800   0.005           supported
+  ICI 1.0 MCAR   0.5       0.063      -0.277     0.800     0.000     0.027 0.733   0.005           supported
+  ICI 1.0  MAR   0.3       0.064      -0.273     0.867     0.000     0.029 0.767   0.003           supported
+  ICI 1.0  MAR   0.5       0.064      -0.273     0.867     0.000     0.023 0.700   0.005 partially supported
+  ICI 1.0 MNAR   0.3       0.064      -0.269     0.833     0.000     0.036 0.833   0.000           supported
+  ICI 1.0 MNAR   0.5       0.063      -0.272     0.900     0.000     0.038 0.800   0.000           supported
+  ICI 0.5 MCAR   0.3       0.045      -0.051     0.767     0.008    -0.005 0.567   1.000       not supported
+  ICI 0.5 MCAR   0.5       0.045      -0.050     0.733     0.007    -0.002 0.567   1.000       not supported
+  ICI 0.5  MAR   0.3       0.045      -0.047     0.700     0.020     0.002 0.667   1.000 partially supported
+  ICI 0.5  MAR   0.5       0.045      -0.048     0.667     0.020    -0.006 0.533   1.000       not supported
+  ICI 0.5 MNAR   0.3       0.045      -0.048     0.733     0.016     0.003 0.633   1.000 partially supported
+  ICI 0.5 MNAR   0.5       0.045      -0.048     0.800     0.006     0.014 0.667   0.288 partially supported
+
+## cell verdict counts by method x arm x es (primary E1)
+verdict                   not supported  not testable  partially supported  supported
+method         arm   es                                                              
+aipw_cc        ICI   0.5              4             0                    2          0
+                     1.0              6             0                    0          0
+               PARPi 0.5              2             4                    0          0
+                     1.0              2             4                    0          0
+aipw_complete  ICI   0.5              6             0                    0          0
+                     1.0              6             0                    0          0
+               PARPi 0.5              2             4                    0          0
+                     1.0              2             4                    0          0
+aipw_mi        ICI   0.5              6             0                    0          0
+                     1.0              6             0                    0          0
+               PARPi 0.5              2             4                    0          0
+                     1.0              2             4                    0          0
+aipw_mind      ICI   0.5              6             0                    0          0
+                     1.0              6             0                    0          0
+               PARPi 0.5              2             4                    0          0
+                     1.0              2             4                    0          0
+bn_g1          ICI   0.5              4             0                    2          0
+                     1.0              6             0                    0          0
+               PARPi 0.5              2             4                    0          0
+                     1.0              2             4                    0          0
+bn_g1_complete ICI   0.5              6             0                    0          0
+                     1.0              6             0                    0          0
+               PARPi 0.5              2             4                    0          0
+                     1.0              2             4                    0          0
+bn_g3          ICI   0.5              3             0                    3          0
+                     1.0              0             0                    1          5
+               PARPi 0.5              2             4                    0          0
+                     1.0              2             4                    0          0
+gcomp_mi       ICI   0.5              6             0                    0          0
+                     1.0              6             0                    0          0
+               PARPi 0.5              2             4                    0          0
+                     1.0              2             4                    0          0
+pci_mnar       ICI   0.5              0             0                    2          0
+                     1.0              0             0                    2          0
+               PARPi 0.5              0             2                    0          0
+                     1.0              0             2                    0          0
+
+## E1b: cells with S >= 0.95 / cells, and mean S vs mean S_oracle
+                          cells_S95  n  mean_S  mean_S_oracle
+method         arm   es                                      
+aipw_cc        ICI   0.5          0  6   0.517          0.733
+                     1.0          0  6   0.450          0.856
+               PARPi 0.5          0  6   0.267          0.606
+                     1.0          0  6   0.078          0.600
+aipw_complete  ICI   0.5          0  6   0.494          0.733
+                     1.0          0  6   0.283          0.856
+               PARPi 0.5          0  6   0.228          0.606
+                     1.0          0  6   0.033          0.600
+aipw_mi        ICI   0.5          0  6   0.483          0.733
+                     1.0          0  6   0.283          0.856
+               PARPi 0.5          0  6   0.217          0.606
+                     1.0          0  6   0.033          0.600
+aipw_mind      ICI   0.5          0  6   0.506          0.733
+                     1.0          0  6   0.267          0.856
+               PARPi 0.5          0  6   0.222          0.606
+                     1.0          0  6   0.017          0.600
+bn_g1          ICI   0.5          0  6   0.644          0.733
+                     1.0          0  6   0.456          0.856
+               PARPi 0.5          0  6   0.111          0.606
+                     1.0          0  6   0.028          0.600
+bn_g1_complete ICI   0.5          0  6   0.650          0.733
+                     1.0          0  6   0.494          0.856
+               PARPi 0.5          0  6   0.089          0.606
+                     1.0          0  6   0.022          0.600
+bn_g3          ICI   0.5          0  6   0.606          0.733
+                     1.0          0  6   0.772          0.856
+               PARPi 0.5          0  6   0.272          0.606
+                     1.0          0  6   0.444          0.600
+gcomp_mi       ICI   0.5          0  6   0.517          0.733
+                     1.0          0  6   0.217          0.856
+               PARPi 0.5          0  6   0.111          0.606
+                     1.0          0  6   0.000          0.600
+pci_mnar       ICI   0.5          0  2   0.667          0.767
+                     1.0          0  2   0.750          0.867
+               PARPi 0.5          0  2   0.517          0.600
+                     1.0          0  2   0.583          0.583
+
+## E2 ATE: mean over the 6 cells, by method x arm x es
+                           bias   rmse      S    cov  bias_red  truth    est
+arm   es  method                                                            
+ICI   0.5 aipw_cc        -0.047  0.141  0.517  0.989     0.498  0.045 -0.002
+          aipw_complete  -0.053  0.096  0.494  0.961     0.435  0.045 -0.008
+          aipw_mi        -0.052  0.096  0.483  0.967     0.447  0.045 -0.007
+          aipw_mind      -0.052  0.094  0.506  0.967     0.452  0.045 -0.006
+          aipw_oracle_u  -0.009  0.097  0.733  0.883     0.900  0.045  0.036
+          bn_g1          -0.048  0.063  0.644  0.778     0.488  0.045 -0.003
+          bn_g1_complete -0.047  0.062  0.650    NaN     0.497  0.045 -0.002
+          bn_g3          -0.044  0.064  0.606    NaN     0.528  0.045  0.001
+          gcomp_mi       -0.050  0.065  0.517  0.856     0.470  0.045 -0.005
+          naive          -0.094  0.103  0.106  0.622     0.000  0.045 -0.049
+          pci_mnar        0.056  0.411  0.667  1.000     0.400  0.045  0.101
+      1.0 aipw_cc        -0.101  0.172  0.450  0.961     0.702  0.064 -0.037
+          aipw_complete  -0.103  0.124  0.283  0.889     0.693  0.064 -0.040
+          aipw_mi        -0.104  0.124  0.283  0.889     0.691  0.064 -0.041
+          aipw_mind      -0.102  0.122  0.267  0.900     0.697  0.064 -0.039
+          aipw_oracle_u  -0.004  0.061  0.856  0.950     0.983  0.064  0.059
+          bn_g1          -0.073  0.082  0.456  0.428     0.784  0.064 -0.009
+          bn_g1_complete -0.072  0.082  0.494    NaN     0.785  0.064 -0.009
+          bn_g3          -0.034  0.056  0.772    NaN     0.899  0.064  0.029
+          gcomp_mi       -0.094  0.101  0.217  0.389     0.720  0.064 -0.031
+          naive          -0.337  0.340  0.000  0.000     0.000  0.064 -0.273
+          pci_mnar       -0.008  0.090  0.750  1.000     0.975  0.063  0.055
+PARPi 0.5 aipw_cc        -0.053  0.078  0.267  0.878     0.411  0.013 -0.040
+          aipw_complete  -0.050  0.067  0.228  0.728     0.445  0.013 -0.037
+          aipw_mi        -0.052  0.068  0.217  0.728     0.425  0.013 -0.038
+          aipw_mind      -0.051  0.067  0.222  0.728     0.433  0.013 -0.038
+          aipw_oracle_u  -0.005  0.044  0.606  0.956     0.948  0.013  0.009
+          bn_g1          -0.051  0.060  0.111  0.544     0.437  0.013 -0.037
+          bn_g1_complete -0.048  0.056  0.089    NaN     0.472  0.013 -0.034
+          bn_g3          -0.042  0.061  0.272    NaN     0.540  0.013 -0.028
+          gcomp_mi       -0.051  0.059  0.111  0.650     0.438  0.013 -0.037
+          naive          -0.090  0.096  0.000  0.189     0.000  0.013 -0.077
+          pci_mnar        0.388  1.956  0.517  1.000    -3.260  0.013  0.402
+      1.0 aipw_cc        -0.114  0.135  0.078  0.628     0.602  0.019 -0.094
+          aipw_complete  -0.111  0.125  0.033  0.367     0.609  0.019 -0.092
+          aipw_mi        -0.116  0.129  0.033  0.372     0.593  0.019 -0.096
+          aipw_mind      -0.113  0.126  0.017  0.372     0.603  0.019 -0.094
+          aipw_oracle_u  -0.006  0.049  0.600  0.900     0.979  0.019  0.014
+          bn_g1          -0.079  0.086  0.028  0.217     0.724  0.019 -0.059
+          bn_g1_complete -0.075  0.081  0.022    NaN     0.738  0.019 -0.055
+          bn_g3          -0.027  0.056  0.444    NaN     0.907  0.019 -0.007
+          gcomp_mi       -0.095  0.100  0.000  0.128     0.666  0.019 -0.076
+          naive          -0.285  0.287  0.000  0.000     0.000  0.019 -0.265
+          pci_mnar       -0.012  0.075  0.583  1.000     0.958  0.019  0.008
+
+## E2 ATT: mean over the 6 cells, by method x arm x es
+                           bias   rmse      S    cov  bias_red  truth    est
+arm   es  method                                                            
+ICI   0.5 aipw_cc        -0.057  0.107  0.517  0.922       NaN  0.056 -0.000
+          aipw_complete  -0.055  0.075  0.522  0.811       NaN  0.056  0.001
+          aipw_mi        -0.056  0.076  0.533  0.822       NaN  0.056  0.001
+          aipw_mind      -0.055  0.075  0.511  0.828       NaN  0.056  0.001
+          aipw_oracle_u   0.000  0.056  0.850  1.000       NaN  0.056  0.057
+          bn_g1          -0.049  0.065  0.617  0.800       NaN  0.056  0.008
+          bn_g1_complete -0.047  0.062  0.611    NaN       NaN  0.056  0.010
+          bn_g3          -0.043  0.063  0.672    NaN       NaN  0.056  0.014
+          gcomp_mi       -0.059  0.073  0.561  0.794       NaN  0.056 -0.002
+      1.0 aipw_cc        -0.158  0.223  0.389  0.789       NaN  0.102 -0.056
+          aipw_complete  -0.137  0.158  0.272  0.522       NaN  0.102 -0.034
+          aipw_mi        -0.138  0.157  0.250  0.550       NaN  0.102 -0.036
+          aipw_mind      -0.137  0.157  0.272  0.511       NaN  0.102 -0.035
+          aipw_oracle_u   0.015  0.091  0.894  0.972       NaN  0.102  0.117
+          bn_g1          -0.091  0.098  0.689  0.517       NaN  0.102  0.012
+          bn_g1_complete -0.090  0.098  0.689    NaN       NaN  0.102  0.012
+          bn_g3          -0.042  0.064  0.917    NaN       NaN  0.102  0.060
+          gcomp_mi       -0.140  0.147  0.228  0.239       NaN  0.102 -0.038
+PARPi 0.5 aipw_cc        -0.056  0.070  0.217  0.717       NaN  0.025 -0.031
+          aipw_complete  -0.058  0.067  0.183  0.600       NaN  0.025 -0.034
+          aipw_mi        -0.057  0.066  0.183  0.583       NaN  0.025 -0.032
+          aipw_mind      -0.059  0.067  0.172  0.578       NaN  0.025 -0.034
+          aipw_oracle_u  -0.005  0.033  0.789  0.967       NaN  0.025  0.020
+          bn_g1          -0.052  0.061  0.189  0.583       NaN  0.025 -0.028
+          bn_g1_complete -0.048  0.057  0.217    NaN       NaN  0.025 -0.024
+          bn_g3          -0.042  0.059  0.361    NaN       NaN  0.025 -0.017
+          gcomp_mi       -0.056  0.064  0.133  0.561       NaN  0.025 -0.032
+      1.0 aipw_cc        -0.124  0.136  0.089  0.361       NaN  0.056 -0.067
+          aipw_complete  -0.133  0.138  0.033  0.089       NaN  0.056 -0.076
+          aipw_mi        -0.127  0.134  0.050  0.150       NaN  0.056 -0.071
+          aipw_mind      -0.133  0.139  0.028  0.094       NaN  0.056 -0.076
+          aipw_oracle_u  -0.009  0.048  0.828  0.956       NaN  0.056  0.047
+          bn_g1          -0.087  0.091  0.150  0.128       NaN  0.056 -0.031
+          bn_g1_complete -0.079  0.084  0.194    NaN       NaN  0.056 -0.023
+          bn_g3          -0.031  0.058  0.739    NaN       NaN  0.056  0.026
+          gcomp_mi       -0.122  0.126  0.039  0.067       NaN  0.056 -0.065
+
+## E2 ATE_trim: mean over the 6 cells, by method x arm x es
+                           bias   rmse      S    cov  bias_red  truth    est
+arm   es  method                                                            
+ICI   0.5 aipw_cc        -0.053  0.119  0.489  0.867       NaN  0.053 -0.001
+          aipw_complete  -0.052  0.086  0.483  0.917       NaN  0.055  0.003
+          aipw_mi        -0.052  0.086  0.467  0.917       NaN  0.055  0.003
+          aipw_mind      -0.052  0.086  0.450  0.911       NaN  0.055  0.003
+          aipw_oracle_u   0.011  0.081  0.811  0.900       NaN  0.059  0.070
+          bn_g1          -0.051  0.076  0.500    NaN       NaN  0.055  0.005
+          bn_g1_complete -0.052  0.078  0.456    NaN       NaN  0.055  0.004
+          bn_g3          -0.042  0.069  0.589    NaN       NaN  0.056  0.014
+          gcomp_mi       -0.056  0.072  0.578  0.828       NaN  0.055 -0.002
+      1.0 aipw_cc        -0.137  0.184  0.372  0.778       NaN  0.096 -0.041
+          aipw_complete  -0.136  0.158  0.344  0.611       NaN  0.099 -0.037
+          aipw_mi        -0.135  0.156  0.339  0.622       NaN  0.099 -0.036
+          aipw_mind      -0.134  0.155  0.322  0.628       NaN  0.099 -0.035
+          aipw_oracle_u   0.008  0.090  0.911  0.939       NaN  0.108  0.115
+          bn_g1          -0.086  0.095  0.644    NaN       NaN  0.094  0.007
+          bn_g1_complete -0.085  0.093  0.667    NaN       NaN  0.094  0.009
+          bn_g3          -0.037  0.065  0.894    NaN       NaN  0.104  0.067
+          gcomp_mi       -0.139  0.147  0.228  0.306       NaN  0.099 -0.039
+PARPi 0.5 aipw_cc        -0.057  0.076  0.256  0.744       NaN  0.025 -0.032
+          aipw_complete  -0.060  0.069  0.144  0.733       NaN  0.022 -0.038
+          aipw_mi        -0.060  0.070  0.156  0.711       NaN  0.022 -0.038
+          aipw_mind      -0.060  0.069  0.156  0.700       NaN  0.022 -0.038
+          aipw_oracle_u   0.001  0.035  0.733  0.983       NaN  0.023  0.024
+          bn_g1          -0.049  0.057  0.194    NaN       NaN  0.022 -0.027
+          bn_g1_complete -0.045  0.055  0.272    NaN       NaN  0.025 -0.021
+          bn_g3          -0.042  0.058  0.317    NaN       NaN  0.023 -0.019
+          gcomp_mi       -0.058  0.065  0.133  0.572       NaN  0.022 -0.036
+      1.0 aipw_cc        -0.132  0.144  0.067  0.344       NaN  0.051 -0.081
+          aipw_complete  -0.132  0.139  0.017  0.172       NaN  0.043 -0.089
+          aipw_mi        -0.133  0.139  0.022  0.200       NaN  0.043 -0.090
+          aipw_mind      -0.133  0.139  0.017  0.178       NaN  0.043 -0.090
+          aipw_oracle_u  -0.003  0.043  0.817  0.956       NaN  0.044  0.041
+          bn_g1          -0.081  0.088  0.144    NaN       NaN  0.043 -0.039
+          bn_g1_complete -0.075  0.080  0.167    NaN       NaN  0.047 -0.028
+          bn_g3          -0.027  0.060  0.600    NaN       NaN  0.043  0.015
+          gcomp_mi       -0.125  0.130  0.017  0.083       NaN  0.043 -0.082
+
+## E2 ATE_tested: mean over the 6 cells, by method x arm x es
+                    bias   rmse      S    cov  bias_red  truth    est
+arm   es  method                                                     
+ICI   0.5 aipw_cc -0.047  0.141  0.517  0.989       NaN  0.045 -0.002
+      1.0 aipw_cc -0.100  0.171  0.450  0.961       NaN  0.063 -0.037
+PARPi 0.5 aipw_cc -0.053  0.078  0.267  0.878       NaN  0.013 -0.040
+      1.0 aipw_cc -0.113  0.135  0.078  0.628       NaN  0.019 -0.094
+
+## E2 CATE+: mean over the 6 cells, by method x arm x es
+                           bias   rmse      S    cov  bias_red  truth    est
+arm   es  method                                                            
+ICI   0.5 aipw_cc        -0.031  0.146  0.644  0.989       NaN  0.051  0.020
+          aipw_complete  -0.035  0.089  0.683  0.978       NaN  0.051  0.016
+          aipw_mi        -0.050  0.094  0.550  0.983       NaN  0.051  0.001
+          aipw_oracle_u   0.005  0.096  0.772  0.933       NaN  0.051  0.056
+          bn_g1          -0.052  0.067  0.628  0.783       NaN  0.051 -0.001
+          bn_g1_complete -0.048  0.062  0.639    NaN       NaN  0.051  0.003
+          bn_g3          -0.048  0.067  0.606    NaN       NaN  0.051  0.003
+          gcomp_mi       -0.053  0.068  0.561  0.839       NaN  0.051 -0.002
+      1.0 aipw_cc        -0.087  0.179  0.539  0.939       NaN  0.072 -0.015
+          aipw_complete  -0.101  0.122  0.356  0.911       NaN  0.072 -0.029
+          aipw_mi        -0.106  0.127  0.322  0.933       NaN  0.072 -0.034
+          aipw_oracle_u   0.001  0.062  0.878  0.967       NaN  0.072  0.073
+          bn_g1          -0.079  0.089  0.472  0.344       NaN  0.072 -0.008
+          bn_g1_complete -0.078  0.087  0.500    NaN       NaN  0.072 -0.006
+          bn_g3          -0.041  0.061  0.789    NaN       NaN  0.072  0.031
+          gcomp_mi       -0.101  0.108  0.228  0.361       NaN  0.072 -0.030
+PARPi 0.5 aipw_cc        -0.049  0.103  0.628  0.961       NaN  0.076  0.027
+          aipw_complete  -0.041  0.073  0.744  0.978       NaN  0.076  0.035
+          aipw_mi        -0.079  0.092  0.433  1.000       NaN  0.076 -0.003
+          aipw_oracle_u   0.008  0.073  0.861  0.956       NaN  0.076  0.084
+          bn_g1          -0.045  0.065  0.711  0.789       NaN  0.076  0.031
+          bn_g1_complete -0.035  0.062  0.739    NaN       NaN  0.076  0.041
+          bn_g3          -0.037  0.064  0.739    NaN       NaN  0.076  0.039
+          gcomp_mi       -0.072  0.082  0.544  0.800       NaN  0.076  0.004
+      1.0 aipw_cc        -0.097  0.114  0.600  0.833       NaN  0.109  0.011
+          aipw_complete  -0.098  0.127  0.589  0.806       NaN  0.109  0.011
+          aipw_mi        -0.173  0.187  0.194  0.922       NaN  0.109 -0.065
+          aipw_oracle_u  -0.008  0.088  0.894  0.944       NaN  0.109  0.100
+          bn_g1          -0.070  0.077  0.883  0.378       NaN  0.109  0.039
+          bn_g1_complete -0.054  0.064  0.933    NaN       NaN  0.109  0.055
+          bn_g3          -0.031  0.052  0.933    NaN       NaN  0.109  0.077
+          gcomp_mi       -0.122  0.126  0.350  0.106       NaN  0.109 -0.013
+
+## E2 CATE-: mean over the 6 cells, by method x arm x es
+                           bias   rmse      S    cov  bias_red  truth    est
+arm   es  method                                                            
+ICI   0.5 aipw_cc        -0.153  0.554  0.428  0.944       NaN  0.010 -0.143
+          aipw_complete  -0.170  0.326  0.250  0.944       NaN  0.010 -0.160
+          aipw_mi        -0.067  0.204  0.356  0.989       NaN  0.010 -0.057
+          aipw_oracle_u  -0.098  0.325  0.494  0.911       NaN  0.010 -0.088
+          bn_g1          -0.024  0.064  0.439  0.878       NaN  0.010 -0.015
+          bn_g1_complete -0.044  0.074  0.300    NaN       NaN  0.010 -0.034
+          bn_g3          -0.022  0.067  0.494    NaN       NaN  0.010 -0.012
+          gcomp_mi       -0.031  0.070  0.378  0.983       NaN  0.010 -0.022
+      1.0 aipw_cc        -0.186  0.471  0.378  0.967       NaN  0.014 -0.172
+          aipw_complete  -0.117  0.235  0.267  0.972       NaN  0.014 -0.103
+          aipw_mi        -0.091  0.192  0.328  1.000       NaN  0.014 -0.077
+          aipw_oracle_u  -0.031  0.240  0.600  0.850       NaN  0.014 -0.017
+          bn_g1          -0.031  0.057  0.389  0.883       NaN  0.014 -0.018
+          bn_g1_complete -0.038  0.066  0.372    NaN       NaN  0.014 -0.024
+          bn_g3           0.008  0.050  0.683    NaN       NaN  0.014  0.022
+          gcomp_mi       -0.052  0.069  0.233  0.950       NaN  0.014 -0.038
+PARPi 0.5 aipw_cc        -0.054  0.088  0.228  0.889       NaN  0.000 -0.054
+          aipw_complete  -0.052  0.073  0.144  0.767       NaN  0.000 -0.052
+          aipw_mi        -0.046  0.068  0.178  0.794       NaN  0.000 -0.046
+          aipw_oracle_u  -0.007  0.052  0.544  0.961       NaN  0.000 -0.007
+          bn_g1          -0.052  0.065  0.100  0.628       NaN  0.000 -0.052
+          bn_g1_complete -0.050  0.061  0.033    NaN       NaN  0.000 -0.050
+          bn_g3          -0.043  0.066  0.211    NaN       NaN  0.000 -0.043
+          gcomp_mi       -0.046  0.058  0.089  0.750       NaN  0.000 -0.046
+      1.0 aipw_cc        -0.117  0.146  0.061  0.711       NaN  0.000 -0.117
+          aipw_complete  -0.115  0.131  0.017  0.467       NaN  0.000 -0.115
+          aipw_mi        -0.104  0.121  0.033  0.583       NaN  0.000 -0.104
+          aipw_oracle_u  -0.006  0.056  0.456  0.906       NaN  0.000 -0.006
+          bn_g1          -0.081  0.091  0.000  0.356       NaN  0.000 -0.081
+          bn_g1_complete -0.079  0.087  0.000    NaN       NaN  0.000 -0.079
+          bn_g3          -0.026  0.061  0.350    NaN       NaN  0.000 -0.026
+          gcomp_mi       -0.089  0.095  0.000  0.250       NaN  0.000 -0.089
+
+## E2 ATE by mode (bias), primary
+mode                        MAR   MCAR   MNAR
+arm   es  method                             
+ICI   0.5 aipw_cc        -0.051 -0.052 -0.039
+          aipw_complete  -0.052 -0.057 -0.051
+          aipw_mi        -0.051 -0.055 -0.050
+          aipw_mind      -0.052 -0.052 -0.051
+          aipw_oracle_u  -0.010 -0.010 -0.008
+          bn_g1          -0.046 -0.054 -0.045
+          bn_g1_complete -0.046 -0.050 -0.047
+          bn_g3          -0.048 -0.049 -0.037
+          gcomp_mi       -0.049 -0.053 -0.047
+          naive          -0.093 -0.096 -0.093
+          pci_mnar          NaN    NaN  0.056
+      1.0 aipw_cc        -0.075 -0.162 -0.065
+          aipw_complete  -0.108 -0.104 -0.098
+          aipw_mi        -0.107 -0.106 -0.099
+          aipw_mind      -0.104 -0.104 -0.097
+          aipw_oracle_u   0.001 -0.003 -0.011
+          bn_g1          -0.072 -0.075 -0.070
+          bn_g1_complete -0.071 -0.076 -0.070
+          bn_g3          -0.038 -0.039 -0.026
+          gcomp_mi       -0.097 -0.101 -0.084
+          naive          -0.337 -0.339 -0.334
+          pci_mnar          NaN    NaN -0.008
+PARPi 0.5 aipw_cc        -0.054 -0.056 -0.049
+          aipw_complete  -0.051 -0.052 -0.048
+          aipw_mi        -0.053 -0.054 -0.050
+          aipw_mind      -0.052 -0.053 -0.049
+          aipw_oracle_u  -0.005 -0.003 -0.006
+          bn_g1          -0.052 -0.051 -0.050
+          bn_g1_complete -0.049 -0.047 -0.048
+          bn_g3          -0.051 -0.041 -0.033
+          gcomp_mi       -0.053 -0.051 -0.049
+          naive          -0.092 -0.090 -0.089
+          pci_mnar          NaN    NaN  0.388
+      1.0 aipw_cc        -0.123 -0.114 -0.103
+          aipw_complete  -0.115 -0.116 -0.103
+          aipw_mi        -0.121 -0.120 -0.107
+          aipw_mind      -0.117 -0.117 -0.105
+          aipw_oracle_u  -0.004 -0.005 -0.008
+          bn_g1          -0.080 -0.078 -0.077
+          bn_g1_complete -0.075 -0.074 -0.075
+          bn_g3          -0.034 -0.029 -0.017
+          gcomp_mi       -0.104 -0.096 -0.085
+          naive          -0.287 -0.288 -0.280
+          pci_mnar          NaN    NaN -0.012
+
+## aipw_cc and aipw_mind |bias| by mode vs aipw_mi
+method      aipw_cc  aipw_complete  aipw_mi  aipw_mind
+arm   mode                                            
+ICI   MAR     0.063          0.080    0.079      0.078
+      MCAR    0.107          0.080    0.081      0.078
+      MNAR    0.052          0.074    0.075      0.074
+PARPi MAR     0.089          0.083    0.087      0.084
+      MCAR    0.085          0.084    0.087      0.085
+      MNAR    0.076          0.075    0.078      0.077
+
+## E3 cells: share of seeds with correct ordering (S on CATEdiff), oracle S, verdict
+ method   arm  es mode  rate  mean_truth  mean_est     S  S_oracle             verdict
+  bn_g3 PARPi 1.0 MCAR   0.3       0.109     0.111 1.000     0.900           supported
+  bn_g3 PARPi 1.0 MCAR   0.5       0.108     0.093 0.967     0.867           supported
+  bn_g3 PARPi 1.0  MAR   0.3       0.109     0.106 1.000     0.867           supported
+  bn_g3 PARPi 1.0  MAR   0.5       0.109     0.106 1.000     0.833           supported
+  bn_g3 PARPi 1.0 MNAR   0.3       0.109     0.106 1.000     0.900           supported
+  bn_g3 PARPi 1.0 MNAR   0.5       0.108     0.093 0.933     0.800           supported
+  bn_g3 PARPi 0.5 MCAR   0.3       0.076     0.091 0.900     0.867           supported
+  bn_g3 PARPi 0.5 MCAR   0.5       0.076     0.072 0.833     0.800           supported
+  bn_g3 PARPi 0.5  MAR   0.3       0.076     0.086 0.900     0.900           supported
+  bn_g3 PARPi 0.5  MAR   0.5       0.076     0.083 0.867     0.867           supported
+  bn_g3 PARPi 0.5 MNAR   0.3       0.076     0.085 0.867     0.867           supported
+  bn_g3 PARPi 0.5 MNAR   0.5       0.076     0.069 0.867     0.867           supported
+  bn_g3   ICI 1.0 MCAR   0.3       0.058     0.008 0.733     0.600        not testable
+  bn_g3   ICI 1.0 MCAR   0.5       0.058     0.005 0.633     0.700 partially supported
+  bn_g3   ICI 1.0  MAR   0.3       0.058     0.011 0.600     0.567        not testable
+  bn_g3   ICI 1.0  MAR   0.5       0.058     0.008 0.600     0.667 partially supported
+  bn_g3   ICI 1.0 MNAR   0.3       0.058     0.011 0.600     0.600 partially supported
+  bn_g3   ICI 1.0 MNAR   0.5       0.058     0.012 0.700     0.667        not testable
+  bn_g3   ICI 0.5 MCAR   0.3       0.042     0.010 0.533     0.633 partially supported
+  bn_g3   ICI 0.5 MCAR   0.5       0.041     0.012 0.633     0.567        not testable
+  bn_g3   ICI 0.5  MAR   0.3       0.042     0.020 0.700     0.633 partially supported
+  bn_g3   ICI 0.5  MAR   0.5       0.041     0.019 0.700     0.667 partially supported
+  bn_g3   ICI 0.5 MNAR   0.3       0.042     0.013 0.567     0.600 partially supported
+  bn_g3   ICI 0.5 MNAR   0.5       0.041     0.015 0.633     0.667 partially supported
+  bn_g1 PARPi 1.0 MCAR   0.3       0.109     0.124 1.000     0.900           supported
+  bn_g1 PARPi 1.0 MCAR   0.5       0.108     0.109 0.967     0.867           supported
+  bn_g1 PARPi 1.0  MAR   0.3       0.109     0.122 1.000     0.867           supported
+  bn_g1 PARPi 1.0  MAR   0.5       0.109     0.121 1.000     0.833           supported
+  bn_g1 PARPi 1.0 MNAR   0.3       0.109     0.126 1.000     0.900           supported
+  bn_g1 PARPi 1.0 MNAR   0.5       0.108     0.117 1.000     0.800           supported
+  bn_g1 PARPi 0.5 MCAR   0.3       0.076     0.092 0.900     0.867           supported
+  bn_g1 PARPi 0.5 MCAR   0.5       0.076     0.075 0.833     0.800           supported
+  bn_g1 PARPi 0.5  MAR   0.3       0.076     0.088 0.900     0.900           supported
+  bn_g1 PARPi 0.5  MAR   0.5       0.076     0.082 0.833     0.867           supported
+  bn_g1 PARPi 0.5 MNAR   0.3       0.076     0.088 0.867     0.867           supported
+  bn_g1 PARPi 0.5 MNAR   0.5       0.076     0.073 0.867     0.867           supported
+  bn_g1   ICI 1.0 MCAR   0.3       0.058     0.008 0.667     0.600        not testable
+  bn_g1   ICI 1.0 MCAR   0.5       0.058     0.006 0.567     0.700 partially supported
+  bn_g1   ICI 1.0  MAR   0.3       0.058     0.011 0.700     0.567        not testable
+  bn_g1   ICI 1.0  MAR   0.5       0.058     0.011 0.600     0.667 partially supported
+  bn_g1   ICI 1.0 MNAR   0.3       0.058     0.011 0.633     0.600 partially supported
+  bn_g1   ICI 1.0 MNAR   0.5       0.058     0.012 0.733     0.667        not testable
+  bn_g1   ICI 0.5 MCAR   0.3       0.042     0.010 0.533     0.633 partially supported
+  bn_g1   ICI 0.5 MCAR   0.5       0.041     0.009 0.533     0.567        not testable
+  bn_g1   ICI 0.5  MAR   0.3       0.042     0.019 0.667     0.633 partially supported
+  bn_g1   ICI 0.5  MAR   0.5       0.041     0.019 0.700     0.667 partially supported
+  bn_g1   ICI 0.5 MNAR   0.3       0.042     0.011 0.533     0.600 partially supported
+  bn_g1   ICI 0.5 MNAR   0.5       0.041     0.013 0.533     0.667 partially supported
+aipw_mi PARPi 1.0 MCAR   0.3       0.109     0.026 0.667     0.900 partially supported
+aipw_mi PARPi 1.0 MCAR   0.5       0.108     0.003 0.467     0.867 partially supported
+aipw_mi PARPi 1.0  MAR   0.3       0.109     0.075 0.800     0.867           supported
+aipw_mi PARPi 1.0  MAR   0.5       0.109     0.027 0.500     0.833 partially supported
+aipw_mi PARPi 1.0 MNAR   0.3       0.109     0.070 0.800     0.900           supported
+aipw_mi PARPi 1.0 MNAR   0.5       0.108     0.034 0.767     0.800           supported
+aipw_mi PARPi 0.5 MCAR   0.3       0.076     0.057 0.733     0.867 partially supported
+aipw_mi PARPi 0.5 MCAR   0.5       0.076     0.024 0.533     0.800 partially supported
+aipw_mi PARPi 0.5  MAR   0.3       0.076     0.060 0.800     0.900           supported
+aipw_mi PARPi 0.5  MAR   0.5       0.076     0.037 0.667     0.867 partially supported
+aipw_mi PARPi 0.5 MNAR   0.3       0.076     0.059 0.867     0.867           supported
+aipw_mi PARPi 0.5 MNAR   0.5       0.076     0.022 0.600     0.867 partially supported
+aipw_mi   ICI 1.0 MCAR   0.3       0.058     0.034 0.633     0.600        not testable
+aipw_mi   ICI 1.0 MCAR   0.5       0.058     0.035 0.533     0.700 partially supported
+aipw_mi   ICI 1.0  MAR   0.3       0.058     0.045 0.667     0.567        not testable
+aipw_mi   ICI 1.0  MAR   0.5       0.058     0.053 0.633     0.667 partially supported
+aipw_mi   ICI 1.0 MNAR   0.3       0.058     0.049 0.633     0.600 partially supported
+aipw_mi   ICI 1.0 MNAR   0.5       0.058     0.044 0.600     0.667        not testable
+aipw_mi   ICI 0.5 MCAR   0.3       0.042     0.039 0.633     0.633 partially supported
+aipw_mi   ICI 0.5 MCAR   0.5       0.041     0.036 0.633     0.567        not testable
+aipw_mi   ICI 0.5  MAR   0.3       0.042     0.095 0.667     0.633 partially supported
+aipw_mi   ICI 0.5  MAR   0.5       0.041     0.079 0.633     0.667 partially supported
+aipw_mi   ICI 0.5 MNAR   0.3       0.042     0.038 0.500     0.600 partially supported
+aipw_mi   ICI 0.5 MNAR   0.5       0.041     0.064 0.633     0.667 partially supported
+aipw_cc PARPi 1.0 MCAR   0.3       0.109     0.122 0.900     0.900           supported
+aipw_cc PARPi 1.0 MCAR   0.5       0.108     0.105 0.800     0.867           supported
+aipw_cc PARPi 1.0  MAR   0.3       0.109     0.137 0.967     0.867           supported
+aipw_cc PARPi 1.0  MAR   0.5       0.109     0.138 0.900     0.833           supported
+aipw_cc PARPi 1.0 MNAR   0.3       0.109     0.142 0.967     0.900           supported
+aipw_cc PARPi 1.0 MNAR   0.5       0.108     0.128 0.833     0.800           supported
+aipw_cc PARPi 0.5 MCAR   0.3       0.076     0.090 0.800     0.867           supported
+aipw_cc PARPi 0.5 MCAR   0.5       0.076     0.083 0.767     0.800           supported
+aipw_cc PARPi 0.5  MAR   0.3       0.076     0.084 0.800     0.900           supported
+aipw_cc PARPi 0.5  MAR   0.5       0.076     0.084 0.800     0.867           supported
+aipw_cc PARPi 0.5 MNAR   0.3       0.076     0.086 0.833     0.867           supported
+aipw_cc PARPi 0.5 MNAR   0.5       0.076     0.061 0.733     0.867 partially supported
+aipw_cc   ICI 1.0 MCAR   0.3       0.058     0.217 0.633     0.600        not testable
+aipw_cc   ICI 1.0 MCAR   0.5       0.058     0.137 0.633     0.700 partially supported
+aipw_cc   ICI 1.0  MAR   0.3       0.058     0.121 0.700     0.567        not testable
+aipw_cc   ICI 1.0  MAR   0.5       0.058     0.132 0.700     0.667 partially supported
+aipw_cc   ICI 1.0 MNAR   0.3       0.058     0.171 0.667     0.600 partially supported
+aipw_cc   ICI 1.0 MNAR   0.5       0.058     0.165 0.633     0.667        not testable
+aipw_cc   ICI 0.5 MCAR   0.3       0.042     0.274 0.600     0.633 partially supported
+aipw_cc   ICI 0.5 MCAR   0.5       0.041     0.188 0.500     0.567        not testable
+aipw_cc   ICI 0.5  MAR   0.3       0.042     0.180 0.633     0.633 partially supported
+aipw_cc   ICI 0.5  MAR   0.5       0.041     0.168 0.633     0.667 partially supported
+aipw_cc   ICI 0.5 MNAR   0.3       0.042     0.062 0.633     0.600 partially supported
+aipw_cc   ICI 0.5 MNAR   0.5       0.041     0.110 0.600     0.667 partially supported
+
+## E3 S by mode (mean over rate, es)
+mode             MAR   MCAR   MNAR
+arm   method                      
+ICI   aipw_cc  0.667  0.592  0.633
+      aipw_mi  0.650  0.608  0.592
+      bn_g1    0.667  0.575  0.608
+      bn_g3    0.650  0.633  0.625
+PARPi aipw_cc  0.867  0.817  0.842
+      aipw_mi  0.692  0.600  0.758
+      bn_g1    0.933  0.925  0.933
+      bn_g3    0.942  0.925  0.917
+
+## cost of missingness by pair x arm x mode (mean over rate, es)
+                                     diff  worse  all_lt001
+pair                    arm   mode                         
+aipw_mi - aipw_complete ICI   MAR  -0.001  0.475       True
+                              MCAR  0.000  0.533       True
+                              MNAR -0.000  0.458       True
+                        PARPi MAR   0.004  0.808       True
+                              MCAR  0.002  0.667       True
+                              MNAR  0.002  0.650       True
+bn_g1 - bn_g1_complete  ICI   MAR   0.001  0.550       True
+                              MCAR  0.002  0.483       True
+                              MNAR -0.001  0.450       True
+                        PARPi MAR   0.004  0.708       True
+                              MCAR  0.004  0.625       True
+                              MNAR  0.002  0.633       True
+
+## tipping point by mode
+        n  share_tip  delta_true_mean  delta_true_sd  delta_true_min  delta_true_max  in_grid  p_true  p_mar
+mode                                                                                                        
+MAR   120      0.233           -0.015          0.161          -0.398           0.390    0.575   0.061  0.062
+MCAR  120      0.258           -0.004          0.155          -0.431           0.401    0.483   0.061  0.061
+MNAR  120      0.192           -1.060          0.386          -2.004          -0.416    0.992   0.033  0.088
+mode  change       
+MAR   ATE sign          1
+      CATE ordering    27
+MCAR  ATE sign          2
+      CATE ordering    29
+MNAR  CATE ordering    23
+
+## tipping: ATE and CATEdiff mean by delta (all runs)
+mode              MAR   MCAR   MNAR
+ATE_d+0.0      -0.071 -0.070 -0.062
+CATEdiff_d+0.0  0.050  0.028  0.046
+ATE_d-0.5      -0.070 -0.070 -0.062
+CATEdiff_d-0.5  0.049  0.027  0.046
+ATE_d-1.0      -0.070 -0.070 -0.062
+CATEdiff_d-1.0  0.048  0.028  0.045
+ATE_d-1.5      -0.070 -0.070 -0.062
+CATEdiff_d-1.5  0.048  0.026  0.044
+ATE_d-2.0      -0.071 -0.070 -0.062
+CATEdiff_d-2.0  0.049  0.028  0.043
+
+## outcome-missingness arm: ATE
+                               bias   rmse      S    cov
+armset    arm   method                                  
+outY_MAR  ICI   aipw_mi_ipcw -0.109  0.132  0.294  0.906
+                aipw_mi_y    -0.107  0.128  0.294  0.928
+                bn_g1        -0.075  0.087  0.494    NaN
+          PARPi aipw_mi_ipcw -0.119  0.132  0.022  0.389
+                aipw_mi_y    -0.115  0.128  0.028  0.417
+                bn_g1        -0.079  0.087  0.033    NaN
+outY_MNAR ICI   aipw_mi_ipcw -0.108  0.131  0.306  0.917
+                aipw_mi_y    -0.104  0.125  0.322  0.911
+                bn_g1        -0.071  0.082  0.478    NaN
+          PARPi aipw_mi_ipcw -0.115  0.130  0.022  0.428
+                aipw_mi_y    -0.111  0.124  0.017  0.422
+                bn_g1        -0.077  0.085  0.011    NaN
+reference (primary, es1):
+                bias   rmse      S    cov
+arm   method                             
+ICI   aipw_mi -0.104  0.124  0.283  0.889
+      bn_g1   -0.073  0.082  0.456  0.428
+PARPi aipw_mi -0.116  0.129  0.033  0.372
+      bn_g1   -0.079  0.086  0.028  0.217
+
+## pci_mnar
+  arm  es  rate  mean_est  sd_est  mean_truth   bias  rmse     S  coverage
+  ICI 0.5   0.3     0.056   0.045       0.045  0.011 0.044 0.900       1.0
+  ICI 1.0   0.3     0.081   0.032       0.063  0.017 0.035 1.000       1.0
+PARPi 0.5   0.3     0.017   0.026       0.013  0.004 0.025 0.700       1.0
+PARPi 1.0   0.3     0.016   0.016       0.019 -0.003 0.016 0.900       1.0
+  ICI 0.5   0.3     0.049   0.187       0.045  0.004 0.184 0.633       1.0
+  ICI 0.5   0.5     0.153   0.639       0.045  0.108 0.637 0.700       1.0
+  ICI 1.0   0.3     0.054   0.093       0.064 -0.010 0.092 0.733       1.0
+  ICI 1.0   0.5     0.057   0.089       0.063 -0.007 0.087 0.767       1.0
+PARPi 0.5   0.3     0.128   0.569       0.013  0.114 0.571 0.533       1.0
+PARPi 0.5   0.5     0.676   3.330       0.013  0.662 3.340 0.500       1.0
+PARPi 1.0   0.3     0.004   0.073       0.019 -0.015 0.074 0.600       1.0
+PARPi 1.0   0.5     0.011   0.076       0.019 -0.008 0.076 0.567       1.0
+
+## diagnostics
+                 n_E  n_treated  share_e_lt_001  share_e_gt_099  n_near_positivity   n_trim  smd_max_unweighted  smd_max_weighted  fmi_ATE  masked_panel_E  masked_pdl1_E
+arm   mode                                                                                                                                                               
+ICI   MAR   1117.367     89.383           0.110             0.0            122.317  271.550               0.649             0.332    0.012           0.297          0.351
+      MCAR  1117.367     90.375           0.103             0.0            115.208  272.275               0.648             0.352    0.023           0.400          0.749
+      MNAR  1117.367     90.183           0.102             0.0            113.958  276.633               0.636             0.337    0.013           0.311          0.350
+PARPi MAR   2147.800    255.308           0.031             0.0             66.083  864.808               0.559             0.195    0.014           0.332          0.571
+      MCAR  2147.800    255.392           0.027             0.0             57.242  881.900               0.526             0.206    0.022           0.400          0.750
+      MNAR  2147.800    254.308           0.038             0.0             81.700  904.958               0.492             0.212    0.018           0.341          0.566
+                            n      conv    iters       sec  sec_max
+armset    method                                                   
+n20k      bn_g1            40       1.0   11.050    29.430     43.4
+          bn_g1_complete   40       1.0    2.000     1.178      1.6
+          bn_g3            40       0.7  165.850  6702.425   8335.2
+outY_MAR  bn_g1           180       1.0   17.767    11.287     51.8
+outY_MNAR bn_g1           180       1.0   16.917    10.830     41.3
+primary   bn_g1           360       1.0   16.672     9.828     61.5
+          bn_g1_complete  360       1.0    2.000     0.283      0.4
+          bn_g3           360  0.838889  138.075  1457.279   2729.2
+mode                       MAR   MCAR   MNAR
+panel_masked_T0_pre2018  0.464  0.400  0.454
+pdl1_masked_T0_pre2018   0.810  0.751  0.800
+panel_masked_T0_2018-20  0.367  0.409  0.348
+pdl1_masked_T0_2018-20   0.810  0.750  0.793
+panel_masked_T0_2021+    0.299  0.410  0.279
+pdl1_masked_T0_2021+     0.362  0.758  0.339
+panel_masked_T1_pre2018    NaN    NaN    NaN
+pdl1_masked_T1_pre2018     NaN    NaN    NaN
+panel_masked_T1_2018-20  0.270  0.345  0.431
+pdl1_masked_T1_2018-20   0.806  0.755  0.847
+panel_masked_T1_2021+    0.198  0.318  0.333
+pdl1_masked_T1_2021+     0.360  0.768  0.445
+panel_masked_T2_pre2018    NaN    NaN    NaN
+pdl1_masked_T2_pre2018     NaN    NaN    NaN
+panel_masked_T2_2018-20    NaN    NaN    NaN
+pdl1_masked_T2_2018-20     NaN    NaN    NaN
+panel_masked_T2_2021+    0.260  0.413  0.447
+pdl1_masked_T2_2021+     0.222  0.634  0.329
+       rate_among_Y0  rate_among_Y1
+ymode                              
+MAR            0.134          0.089
+MNAR           0.200          0.067
+
+## large sample (N=20k)
+                           n  mean_est  truth   bias     S
+arm   es  method                                          
+ICI   0.5 aipw_cc         20    -0.002  0.045 -0.048  0.50
+          aipw_complete   20    -0.001  0.045 -0.047  0.45
+          aipw_mi         20    -0.001  0.045 -0.046  0.45
+          aipw_mind       20    -0.002  0.045 -0.047  0.45
+          aipw_oracle_u   20     0.049  0.045  0.004  1.00
+          bn_g1           20     0.014  0.045 -0.031  0.75
+          bn_g1_complete  20     0.014  0.045 -0.032  0.70
+          bn_g3           20     0.034  0.045 -0.011  0.95
+          gcomp_mi        20    -0.003  0.045 -0.048  0.50
+          naive           20    -0.059  0.045 -0.104  0.00
+          pci_mnar        10     0.056  0.045  0.011  0.90
+      1.0 aipw_cc         20    -0.016  0.063 -0.080  0.35
+          aipw_complete   20    -0.036  0.063 -0.099  0.05
+          aipw_mi         20    -0.036  0.063 -0.100  0.10
+          aipw_mind       20    -0.034  0.063 -0.097  0.15
+          aipw_oracle_u   20     0.071  0.063  0.007  1.00
+          bn_g1           20    -0.003  0.063 -0.067  0.45
+          bn_g1_complete  20    -0.001  0.063 -0.064  0.50
+          bn_g3           20     0.042  0.063 -0.021  0.95
+          gcomp_mi        20    -0.024  0.063 -0.088  0.15
+          naive           20    -0.264  0.063 -0.328  0.00
+          pci_mnar        10     0.081  0.063  0.017  1.00
+PARPi 0.5 aipw_cc         20    -0.031  0.013 -0.044  0.00
+          aipw_complete   20    -0.033  0.013 -0.046  0.00
+          aipw_mi         20    -0.034  0.013 -0.047  0.00
+          aipw_mind       20    -0.033  0.013 -0.046  0.00
+          aipw_oracle_u   20     0.018  0.013  0.005  0.95
+          bn_g1           20    -0.027  0.013 -0.040  0.00
+          bn_g1_complete  20    -0.024  0.013 -0.037  0.00
+          bn_g3           20    -0.010  0.013 -0.023  0.30
+          gcomp_mi        20    -0.035  0.013 -0.048  0.00
+          naive           20    -0.071  0.013 -0.084  0.00
+          pci_mnar        10     0.017  0.013  0.004  0.70
+      1.0 aipw_cc         20    -0.082  0.019 -0.101  0.00
+          aipw_complete   20    -0.083  0.019 -0.102  0.00
+          aipw_mi         20    -0.086  0.019 -0.105  0.00
+          aipw_mind       20    -0.082  0.019 -0.102  0.00
+          aipw_oracle_u   20     0.022  0.019  0.002  1.00
+          bn_g1           20    -0.055  0.019 -0.074  0.00
+          bn_g1_complete  20    -0.052  0.019 -0.071  0.00
+          bn_g3           20    -0.004  0.019 -0.024  0.40
+          gcomp_mi        20    -0.073  0.019 -0.092  0.00
+          naive           20    -0.260  0.019 -0.280  0.00
+          pci_mnar        10     0.016  0.019 -0.003  0.90
+        method   arm  es mode            verdict_at_n4000                                                    interpretation
+       aipw_cc   ICI 0.5  MAR               not supported                                 persistent (bias-driven) reversal
+       aipw_cc   ICI 0.5 MNAR         partially supported                                                     noise-limited
+       aipw_cc   ICI 1.0  MAR               not supported                                 persistent (bias-driven) reversal
+       aipw_cc   ICI 1.0 MNAR               not supported                                 persistent (bias-driven) reversal
+       aipw_cc PARPi 0.5  MAR               not supported                                 persistent (bias-driven) reversal
+       aipw_cc PARPi 0.5 MNAR                not testable                                 persistent (bias-driven) reversal
+       aipw_cc PARPi 1.0  MAR                not testable                                 persistent (bias-driven) reversal
+       aipw_cc PARPi 1.0 MNAR                not testable                                 persistent (bias-driven) reversal
+ aipw_complete   ICI 0.5  MAR               not supported                                 persistent (bias-driven) reversal
+ aipw_complete   ICI 0.5 MNAR               not supported                                 persistent (bias-driven) reversal
+ aipw_complete   ICI 1.0  MAR               not supported                                 persistent (bias-driven) reversal
+ aipw_complete   ICI 1.0 MNAR               not supported                                 persistent (bias-driven) reversal
+ aipw_complete PARPi 0.5  MAR               not supported                                 persistent (bias-driven) reversal
+ aipw_complete PARPi 0.5 MNAR                not testable                                 persistent (bias-driven) reversal
+ aipw_complete PARPi 1.0  MAR                not testable                                 persistent (bias-driven) reversal
+ aipw_complete PARPi 1.0 MNAR                not testable                                 persistent (bias-driven) reversal
+       aipw_mi   ICI 0.5  MAR               not supported                                 persistent (bias-driven) reversal
+       aipw_mi   ICI 0.5 MNAR               not supported                                 persistent (bias-driven) reversal
+       aipw_mi   ICI 1.0  MAR               not supported                                 persistent (bias-driven) reversal
+       aipw_mi   ICI 1.0 MNAR               not supported                                 persistent (bias-driven) reversal
+       aipw_mi PARPi 0.5  MAR               not supported                                 persistent (bias-driven) reversal
+       aipw_mi PARPi 0.5 MNAR                not testable                                 persistent (bias-driven) reversal
+       aipw_mi PARPi 1.0  MAR                not testable                                 persistent (bias-driven) reversal
+       aipw_mi PARPi 1.0 MNAR                not testable                                 persistent (bias-driven) reversal
+     aipw_mind   ICI 0.5  MAR               not supported                                 persistent (bias-driven) reversal
+     aipw_mind   ICI 0.5 MNAR               not supported                                 persistent (bias-driven) reversal
+     aipw_mind   ICI 1.0  MAR               not supported                                 persistent (bias-driven) reversal
+     aipw_mind   ICI 1.0 MNAR               not supported                                 persistent (bias-driven) reversal
+     aipw_mind PARPi 0.5  MAR               not supported                                 persistent (bias-driven) reversal
+     aipw_mind PARPi 0.5 MNAR                not testable                                 persistent (bias-driven) reversal
+     aipw_mind PARPi 1.0  MAR                not testable                                 persistent (bias-driven) reversal
+     aipw_mind PARPi 1.0 MNAR                not testable                                 persistent (bias-driven) reversal
+ aipw_oracle_u   ICI 0.5  MAR n/a (reference, no verdict) positive mean at N=20k (N=4000 cell: n/a (reference, no verdict))
+ aipw_oracle_u   ICI 0.5 MNAR n/a (reference, no verdict) positive mean at N=20k (N=4000 cell: n/a (reference, no verdict))
+ aipw_oracle_u   ICI 1.0  MAR n/a (reference, no verdict) positive mean at N=20k (N=4000 cell: n/a (reference, no verdict))
+ aipw_oracle_u   ICI 1.0 MNAR n/a (reference, no verdict) positive mean at N=20k (N=4000 cell: n/a (reference, no verdict))
+ aipw_oracle_u PARPi 0.5  MAR n/a (reference, no verdict) positive mean at N=20k (N=4000 cell: n/a (reference, no verdict))
+ aipw_oracle_u PARPi 0.5 MNAR n/a (reference, no verdict) positive mean at N=20k (N=4000 cell: n/a (reference, no verdict))
+ aipw_oracle_u PARPi 1.0  MAR n/a (reference, no verdict) positive mean at N=20k (N=4000 cell: n/a (reference, no verdict))
+ aipw_oracle_u PARPi 1.0 MNAR n/a (reference, no verdict) positive mean at N=20k (N=4000 cell: n/a (reference, no verdict))
+         bn_g1   ICI 0.5  MAR               not supported                                                     noise-limited
+         bn_g1   ICI 0.5 MNAR         partially supported                                                     noise-limited
+         bn_g1   ICI 1.0  MAR               not supported                                 persistent (bias-driven) reversal
+         bn_g1   ICI 1.0 MNAR               not supported                                 persistent (bias-driven) reversal
+         bn_g1 PARPi 0.5  MAR               not supported                                 persistent (bias-driven) reversal
+         bn_g1 PARPi 0.5 MNAR                not testable                                 persistent (bias-driven) reversal
+         bn_g1 PARPi 1.0  MAR                not testable                                 persistent (bias-driven) reversal
+         bn_g1 PARPi 1.0 MNAR                not testable                                 persistent (bias-driven) reversal
+bn_g1_complete   ICI 0.5  MAR               not supported                                                     noise-limited
+bn_g1_complete   ICI 0.5 MNAR               not supported                                                     noise-limited
+bn_g1_complete   ICI 1.0  MAR               not supported                                 persistent (bias-driven) reversal
+bn_g1_complete   ICI 1.0 MNAR               not supported                                                     noise-limited
+bn_g1_complete PARPi 0.5  MAR               not supported                                 persistent (bias-driven) reversal
+bn_g1_complete PARPi 0.5 MNAR                not testable                                 persistent (bias-driven) reversal
+bn_g1_complete PARPi 1.0  MAR                not testable                                 persistent (bias-driven) reversal
+bn_g1_complete PARPi 1.0 MNAR                not testable                                 persistent (bias-driven) reversal
+         bn_g3   ICI 0.5  MAR         partially supported                                                     noise-limited
+         bn_g3   ICI 0.5 MNAR         partially supported                                                     noise-limited
+         bn_g3   ICI 1.0  MAR                   supported                                            correct sign at both N
+         bn_g3   ICI 1.0 MNAR                   supported                                            correct sign at both N
+         bn_g3 PARPi 0.5  MAR               not supported                                 persistent (bias-driven) reversal
+         bn_g3 PARPi 0.5 MNAR                not testable                positive mean at N=20k (N=4000 cell: not testable)
+         bn_g3 PARPi 1.0  MAR                not testable                                 persistent (bias-driven) reversal
+         bn_g3 PARPi 1.0 MNAR                not testable                                 persistent (bias-driven) reversal
+      gcomp_mi   ICI 0.5  MAR               not supported                                 persistent (bias-driven) reversal
+      gcomp_mi   ICI 0.5 MNAR               not supported                                 persistent (bias-driven) reversal
+      gcomp_mi   ICI 1.0  MAR               not supported                                 persistent (bias-driven) reversal
+      gcomp_mi   ICI 1.0 MNAR               not supported                                 persistent (bias-driven) reversal
+      gcomp_mi PARPi 0.5  MAR               not supported                                 persistent (bias-driven) reversal
+      gcomp_mi PARPi 0.5 MNAR                not testable                                 persistent (bias-driven) reversal
+      gcomp_mi PARPi 1.0  MAR                not testable                                 persistent (bias-driven) reversal
+      gcomp_mi PARPi 1.0 MNAR                not testable                                 persistent (bias-driven) reversal
+         naive   ICI 0.5  MAR n/a (reference, no verdict)                                 persistent (bias-driven) reversal
+         naive   ICI 0.5 MNAR n/a (reference, no verdict)                                 persistent (bias-driven) reversal
+         naive   ICI 1.0  MAR n/a (reference, no verdict)                                 persistent (bias-driven) reversal
+         naive   ICI 1.0 MNAR n/a (reference, no verdict)                                 persistent (bias-driven) reversal
+         naive PARPi 0.5  MAR n/a (reference, no verdict)                                 persistent (bias-driven) reversal
+         naive PARPi 0.5 MNAR n/a (reference, no verdict)                                 persistent (bias-driven) reversal
+         naive PARPi 1.0  MAR n/a (reference, no verdict)                                 persistent (bias-driven) reversal
+         naive PARPi 1.0 MNAR n/a (reference, no verdict)                                 persistent (bias-driven) reversal
+      pci_mnar   ICI 0.5 MNAR         partially supported                                                     noise-limited
+      pci_mnar   ICI 1.0 MNAR         partially supported                                                     noise-limited
+      pci_mnar PARPi 0.5 MNAR                not testable                positive mean at N=20k (N=4000 cell: not testable)
+      pci_mnar PARPi 1.0 MNAR                not testable                positive mean at N=20k (N=4000 cell: not testable)

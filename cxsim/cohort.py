@@ -9,11 +9,14 @@ import pandas as pd
 
 from .config import (BENCHMARK_VERSION, GENOMIC_COLUMNS, HIST_LEVELS, HPV_LEVELS, TRT_LEVELS, SimConfig, tcga_like_overrides)
 from .groundtruth import GroundTruth, build_ground_truth
-from .missingness import apply_mask
+from .missingness import apply_mask, mask_map
 from .scm import ate_summary, build_nodes, calibrate, params_as_arrays, potential_outcomes, simulate
 
 BINARY_COLS = ("HPV_Integration", "PIK3CA", "TP53", "BRCA1_2", "ATM", "RAD51C", "PALB2", "KMT2D_decoy",
                "Panel_Ordered", "Response", "Event")
+#: benchmark-v2 integer columns (binary or small ordinal)
+V2_INT_COLS = ("p16_IHC", "PDL1_Ordered", "Brachytherapy", "OTT_over_56d", "Node_Status", "PD_L1_CPS",
+               "Cisplatin_Cycles")
 
 
 class ReversalError(AssertionError):
@@ -39,7 +42,7 @@ def _to_frame(data: dict[str, np.ndarray], nodes) -> pd.DataFrame:
     df["HPV_Genotype"] = pd.Categorical.from_codes(df["HPV_Genotype"], HPV_LEVELS)
     df["Histology"] = pd.Categorical.from_codes(df["Histology"], HIST_LEVELS)
     df["Treatment"] = pd.Categorical.from_codes(df["Treatment"], TRT_LEVELS)
-    for c in BINARY_COLS + ("FIGO_Stage", "HRD_Score", "Diagnosis_Year"):
+    for c in BINARY_COLS + ("FIGO_Stage", "HRD_Score", "Diagnosis_Year") + V2_INT_COLS:
         if c in df:
             df[c] = df[c].astype("Int64")
     return df
@@ -140,13 +143,17 @@ def generate(cfg: SimConfig | None = None, shift: str | None = None) -> Cohort:
     oracle["p_Response"] = aux["p_Response"]
     oracle["u_Response"] = aux["u_Response"]
     oracle["p_Panel_Ordered"] = aux["p_Panel"]
+    if "p_PDL1" in aux:  # benchmark v2
+        oracle["p_PDL1_Ordered"] = aux["p_PDL1"]
+        oracle["T_local_extent"] = aux["T_local_extent"]
     for lbl in ("CCRT", "PARPi", "ICI"):
         oracle[f"ps_{lbl}"] = aux[f"ps_{lbl}"]
     oracle["is_ood"] = ood_mask.astype(int)
     oracle["temporal_split"] = np.where(data["Diagnosis_Year"] >= cfg.temporal_test_year, "test", "train")
 
     obs_cols = ["patient_id"] + [nd.name for nd in nodes if not nd.latent]
-    observed = apply_mask(oracle[obs_cols])
+    masks = mask_map(run_cfg)
+    observed = apply_mask(oracle[obs_cols], masks)
 
     potential = pd.DataFrame({"patient_id": oracle["patient_id"], **po})
     for c in ("Y_do_CCRT", "Y_do_PARPi", "Y_do_ICI"):
@@ -159,9 +166,9 @@ def generate(cfg: SimConfig | None = None, shift: str | None = None) -> Cohort:
     miss_rate = float((data["Panel_Ordered"] == 0).mean())
     yr = data["Diagnosis_Year"]
     metadata = {
-        "benchmark_version": BENCHMARK_VERSION,
+        "benchmark_version": BENCHMARK_VERSION if run_cfg.version == "v1" else run_cfg.version,
         "config_hash": run_cfg.structural_key(),
-        "default_config_hash": SimConfig().structural_key(),
+        "default_config_hash": type(run_cfg)().structural_key(),
         "seed": cfg.seed,
         "shift": shift or "none",
         "config": run_cfg.to_dict(),
@@ -173,7 +180,7 @@ def generate(cfg: SimConfig | None = None, shift: str | None = None) -> Cohort:
             "realised_rate": miss_rate,
             "panel_parents": list(next(nd for nd in nodes if nd.name == "Panel_Ordered").parents),
             "solved_intercept": sim.params.get("Panel_Ordered"),
-            "by_column": {c: float(observed[c].isna().mean()) for c in GENOMIC_COLUMNS},
+            "by_column": {c: float(observed[c].isna().mean()) for cols in masks.values() for c in cols},
             "by_split": {s: float((data["Panel_Ordered"][m] == 0).mean())
                          for s, m in (("train", yr < cfg.temporal_test_year), ("test", yr >= cfg.temporal_test_year))
                          if m.any()},
@@ -185,6 +192,7 @@ def generate(cfg: SimConfig | None = None, shift: str | None = None) -> Cohort:
         "n_ood_rows": int(ood_mask.sum()),
         "mechanism_shift": "PIK3CA->Response x%.1f" % run_cfg.mechanism_pik3ca_multiplier if mechanism else None,
         "latents": gt.latents,
+        **({"v2": _v2_metadata(run_cfg, data, aux)} if run_cfg.version == "v2" else {}),
         "notes": [
             "BRCA1_2 is modelled as a root node (somatic or germline alteration called by the panel); "
             "it has no parents, so germline-cannot-have-parents holds either way.",
@@ -196,6 +204,25 @@ def generate(cfg: SimConfig | None = None, shift: str | None = None) -> Cohort:
     from .validate import marginal_table  # late import (validate imports cohort)
     metadata["marginals"] = marginal_table(run_cfg, oracle, observed).to_dict(orient="records")
     return Cohort(run_cfg, observed, oracle, potential, gt, metadata, numeric, sim.params, nodes)
+
+
+def _v2_metadata(cfg, data, aux) -> dict:
+    from .config import FIGO2018_LABELS, NODE_LEVELS, PDL1_LEVELS, T_LOCAL_LABELS
+    yr = data["Diagnosis_Year"]
+    era = yr >= cfg.ici_year
+    return {
+        "figo2018_codes": FIGO2018_LABELS, "node_levels": dict(enumerate(NODE_LEVELS)),
+        "pdl1_levels": dict(enumerate(PDL1_LEVELS)), "t_local_levels": dict(enumerate(T_LOCAL_LABELS)),
+        "pdl1_testing": {"rate_pre_ici_era": float(data["PDL1_Ordered"][~era].mean()) if (~era).any() else None,
+                         "rate_ici_era": float(data["PDL1_Ordered"][era].mean()) if era.any() else None},
+        "notes": [
+            "FIGO 2018: IVA if T4a; else IIIC2 if para-aortic nodes; else IIIC1 if pelvic nodes; else the local "
+            "T category (T1b3/T2a2 split into IB3/IIA2 by a size-dependent draw). A T1b3/T2a2 tumour <= 4 cm "
+            "without nodes is moved to T2b (scope rule). T_local_extent is in full_oracle.csv.",
+            "PARPi + CCRT is a hypothetical, trial-only arm; ICI + CCRT is trial-era (low uptake) from ici_year.",
+            "Treatment-delivery nodes do not depend on Treatment, so do(Treatment) potential outcomes are exact.",
+        ],
+    }
 
 
 def generate_external(cfg: SimConfig | None = None, shift: str = "tcga_like") -> Cohort:
@@ -210,8 +237,9 @@ def temporal_split(cohort: Cohort) -> tuple[pd.DataFrame, pd.DataFrame]:
     return cohort.observed[yr < t].copy(), cohort.observed[yr >= t].copy()
 
 
-def small_cohort_config(n: int = 150, seed: int = 1) -> SimConfig:
+def small_cohort_config(n: int = 150, seed: int = 1, version: str = "v1") -> SimConfig:
     """HRD/BRCA side project: N = 100-200, every panel ordered (fully observed genomics)."""
+    from .config import config_for_version
     if not 100 <= n <= 200:
         raise ValueError("small-cohort mode expects 100 <= n <= 200")
-    return SimConfig(n=n, seed=seed, cohort="hrd_brca", missingness_mode="none")
+    return config_for_version(version, n=n, seed=seed, cohort="hrd_brca", missingness_mode="none")
