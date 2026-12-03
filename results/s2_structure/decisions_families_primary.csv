@@ -1,0 +1,91 @@
+contender,baseline,endpoint,primary,verdict,cells
+boss_fci_boot,dag_gnn,E1,True,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+boss_fci_boot,dag_gnn,E2,True,supported,MCAR/0.3:supported;MCAR/0.5:supported;MAR/0.3:supported;MAR/0.5:supported;MNAR/0.3:supported;MNAR/0.5:supported
+boss_fci_boot,notears_mlp,E1,True,not supported,MCAR/0.3:not supported;MCAR/0.5:not supported;MAR/0.3:not supported;MAR/0.5:not supported;MNAR/0.3:not supported;MNAR/0.5:not supported
+boss_fci_boot,notears_mlp,E2,True,supported,MCAR/0.3:supported;MCAR/0.5:supported;MAR/0.3:supported;MAR/0.5:supported;MNAR/0.3:supported;MNAR/0.5:supported
+boss_fci_boot,pc,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+boss_fci_boot,pc,E2,False,supported,MCAR/0.3:supported;MCAR/0.5:supported;MAR/0.3:supported;MAR/0.5:supported;MNAR/0.3:supported;MNAR/0.5:supported
+boss_fci_boot,fci,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+boss_fci_boot,fci,E2,False,supported,MCAR/0.3:supported;MCAR/0.5:supported;MAR/0.3:supported;MAR/0.5:supported;MNAR/0.3:supported;MNAR/0.5:supported
+boss_fci_boot,ges,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+boss_fci_boot,ges,E2,False,supported,MCAR/0.3:supported;MCAR/0.5:supported;MAR/0.3:supported;MAR/0.5:supported;MNAR/0.3:supported;MNAR/0.5:supported
+boss_fci,dag_gnn,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+boss_fci,dag_gnn,E2,False,supported,MCAR/0.3:supported;MCAR/0.5:supported;MAR/0.3:supported;MAR/0.5:supported;MNAR/0.3:supported;MNAR/0.5:supported
+boss_fci,notears_mlp,E1,False,not supported,MCAR/0.3:not supported;MCAR/0.5:not supported;MAR/0.3:not supported;MAR/0.5:not supported;MNAR/0.3:not supported;MNAR/0.5:not supported
+boss_fci,notears_mlp,E2,False,supported,MCAR/0.3:supported;MCAR/0.5:supported;MAR/0.3:supported;MAR/0.5:supported;MNAR/0.3:supported;MNAR/0.5:supported
+boss_fci,pc,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+boss_fci,pc,E2,False,supported,MCAR/0.3:supported;MCAR/0.5:supported;MAR/0.3:supported;MAR/0.5:supported;MNAR/0.3:supported;MNAR/0.5:supported
+boss_fci,fci,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+boss_fci,fci,E2,False,supported,MCAR/0.3:supported;MCAR/0.5:supported;MAR/0.3:supported;MAR/0.5:supported;MNAR/0.3:supported;MNAR/0.5:supported
+boss_fci,ges,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+boss_fci,ges,E2,False,supported,MCAR/0.3:supported;MCAR/0.5:supported;MAR/0.3:supported;MAR/0.5:supported;MNAR/0.3:supported;MNAR/0.5:supported
+boss_fci_top10,dag_gnn,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+boss_fci_top10,dag_gnn,E2,False,supported,MCAR/0.3:supported;MCAR/0.5:supported;MAR/0.3:supported;MAR/0.5:supported;MNAR/0.3:supported;MNAR/0.5:supported
+boss_fci_top10,notears_mlp,E1,False,not supported,MCAR/0.3:not supported;MCAR/0.5:not supported;MAR/0.3:not supported;MAR/0.5:not supported;MNAR/0.3:not supported;MNAR/0.5:not supported
+boss_fci_top10,notears_mlp,E2,False,supported,MCAR/0.3:supported;MCAR/0.5:supported;MAR/0.3:supported;MAR/0.5:supported;MNAR/0.3:supported;MNAR/0.5:supported
+boss_fci_top10,pc,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+boss_fci_top10,pc,E2,False,supported,MCAR/0.3:supported;MCAR/0.5:supported;MAR/0.3:supported;MAR/0.5:supported;MNAR/0.3:supported;MNAR/0.5:supported
+boss_fci_top10,fci,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+boss_fci_top10,fci,E2,False,supported,MCAR/0.3:supported;MCAR/0.5:supported;MAR/0.3:supported;MAR/0.5:supported;MNAR/0.3:supported;MNAR/0.5:supported
+boss_fci_top10,ges,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+boss_fci_top10,ges,E2,False,supported,MCAR/0.3:supported;MCAR/0.5:supported;MAR/0.3:supported;MAR/0.5:supported;MNAR/0.3:supported;MNAR/0.5:supported
+grasp_fci,dag_gnn,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+grasp_fci,dag_gnn,E2,False,supported,MCAR/0.3:supported;MCAR/0.5:supported;MAR/0.3:supported;MAR/0.5:supported;MNAR/0.3:supported;MNAR/0.5:supported
+grasp_fci,notears_mlp,E1,False,not supported,MCAR/0.3:not supported;MCAR/0.5:not supported;MAR/0.3:not supported;MAR/0.5:not supported;MNAR/0.3:not supported;MNAR/0.5:not supported
+grasp_fci,notears_mlp,E2,False,supported,MCAR/0.3:supported;MCAR/0.5:supported;MAR/0.3:supported;MAR/0.5:supported;MNAR/0.3:supported;MNAR/0.5:supported
+grasp_fci,pc,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+grasp_fci,pc,E2,False,supported,MCAR/0.3:supported;MCAR/0.5:supported;MAR/0.3:supported;MAR/0.5:supported;MNAR/0.3:supported;MNAR/0.5:supported
+grasp_fci,fci,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+grasp_fci,fci,E2,False,supported,MCAR/0.3:supported;MCAR/0.5:supported;MAR/0.3:supported;MAR/0.5:supported;MNAR/0.3:supported;MNAR/0.5:supported
+grasp_fci,ges,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+grasp_fci,ges,E2,False,supported,MCAR/0.3:supported;MCAR/0.5:supported;MAR/0.3:supported;MAR/0.5:supported;MNAR/0.3:supported;MNAR/0.5:supported
+tabcausal_v3_zs,dag_gnn,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+tabcausal_v3_zs,dag_gnn,E2,False,not supported,MCAR/0.3:not supported;MCAR/0.5:not supported;MAR/0.3:not supported;MAR/0.5:not supported;MNAR/0.3:not supported;MNAR/0.5:not supported
+tabcausal_v3_zs,notears_mlp,E1,False,not supported,MCAR/0.3:not supported;MCAR/0.5:not supported;MAR/0.3:not supported;MAR/0.5:not supported;MNAR/0.3:not supported;MNAR/0.5:not supported
+tabcausal_v3_zs,notears_mlp,E2,False,not supported,MCAR/0.3:not supported;MCAR/0.5:not supported;MAR/0.3:not supported;MAR/0.5:not supported;MNAR/0.3:not supported;MNAR/0.5:not supported
+tabcausal_v3_zs,pc,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+tabcausal_v3_zs,pc,E2,False,not supported,MCAR/0.3:not supported;MCAR/0.5:not supported;MAR/0.3:not supported;MAR/0.5:not supported;MNAR/0.3:not supported;MNAR/0.5:not supported
+tabcausal_v3_zs,fci,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+tabcausal_v3_zs,fci,E2,False,not supported,MCAR/0.3:not supported;MCAR/0.5:not supported;MAR/0.3:not supported;MAR/0.5:not supported;MNAR/0.3:not supported;MNAR/0.5:not supported
+tabcausal_v3_zs,ges,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+tabcausal_v3_zs,ges,E2,False,not supported,MCAR/0.3:not supported;MCAR/0.5:not supported;MAR/0.3:not supported;MAR/0.5:not supported;MNAR/0.3:not supported;MNAR/0.5:not supported
+tabcausal_v3_tier_ci,dag_gnn,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+tabcausal_v3_tier_ci,dag_gnn,E2,False,not supported,MCAR/0.3:not supported;MCAR/0.5:not supported;MAR/0.3:not supported;MAR/0.5:not supported;MNAR/0.3:not supported;MNAR/0.5:not supported
+tabcausal_v3_tier_ci,notears_mlp,E1,False,supported,MCAR/0.3:supported;MCAR/0.5:supported;MAR/0.3:supported;MAR/0.5:supported;MNAR/0.3:supported;MNAR/0.5:supported
+tabcausal_v3_tier_ci,notears_mlp,E2,False,not supported,MCAR/0.3:not supported;MCAR/0.5:not supported;MAR/0.3:not supported;MAR/0.5:not supported;MNAR/0.3:not supported;MNAR/0.5:not supported
+tabcausal_v3_tier_ci,pc,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+tabcausal_v3_tier_ci,pc,E2,False,not supported,MCAR/0.3:not supported;MCAR/0.5:not supported;MAR/0.3:not supported;MAR/0.5:not supported;MNAR/0.3:not supported;MNAR/0.5:not supported
+tabcausal_v3_tier_ci,fci,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+tabcausal_v3_tier_ci,fci,E2,False,not supported,MCAR/0.3:not supported;MCAR/0.5:not supported;MAR/0.3:not supported;MAR/0.5:not supported;MNAR/0.3:not supported;MNAR/0.5:not supported
+tabcausal_v3_tier_ci,ges,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+tabcausal_v3_tier_ci,ges,E2,False,not supported,MCAR/0.3:not supported;MCAR/0.5:not supported;MAR/0.3:not supported;MAR/0.5:not supported;MNAR/0.3:not supported;MNAR/0.5:not supported
+tabcausal_base_zs,dag_gnn,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+tabcausal_base_zs,dag_gnn,E2,False,not supported,MCAR/0.3:not supported;MCAR/0.5:not supported;MAR/0.3:not supported;MAR/0.5:not supported;MNAR/0.3:not supported;MNAR/0.5:not supported
+tabcausal_base_zs,notears_mlp,E1,False,mixed,MCAR/0.3:partially supported;MCAR/0.5:partially supported;MAR/0.3:partially supported;MAR/0.5:partially supported;MNAR/0.3:partially supported;MNAR/0.5:partially supported
+tabcausal_base_zs,notears_mlp,E2,False,not supported,MCAR/0.3:not supported;MCAR/0.5:not supported;MAR/0.3:not supported;MAR/0.5:not supported;MNAR/0.3:not supported;MNAR/0.5:not supported
+tabcausal_base_zs,pc,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+tabcausal_base_zs,pc,E2,False,not supported,MCAR/0.3:not supported;MCAR/0.5:not supported;MAR/0.3:not supported;MAR/0.5:not supported;MNAR/0.3:not supported;MNAR/0.5:not supported
+tabcausal_base_zs,fci,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+tabcausal_base_zs,fci,E2,False,not supported,MCAR/0.3:not supported;MCAR/0.5:not supported;MAR/0.3:not supported;MAR/0.5:not supported;MNAR/0.3:not supported;MNAR/0.5:not supported
+tabcausal_base_zs,ges,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+tabcausal_base_zs,ges,E2,False,not supported,MCAR/0.3:not supported;MCAR/0.5:not supported;MAR/0.3:not supported;MAR/0.5:not supported;MNAR/0.3:not supported;MNAR/0.5:not supported
+tabcausal_base_tier_ci,dag_gnn,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+tabcausal_base_tier_ci,dag_gnn,E2,False,not supported,MCAR/0.3:not supported;MCAR/0.5:not supported;MAR/0.3:not supported;MAR/0.5:not supported;MNAR/0.3:not supported;MNAR/0.5:not supported
+tabcausal_base_tier_ci,notears_mlp,E1,False,mixed,MCAR/0.3:partially supported;MCAR/0.5:partially supported;MAR/0.3:partially supported;MAR/0.5:partially supported;MNAR/0.3:partially supported;MNAR/0.5:partially supported
+tabcausal_base_tier_ci,notears_mlp,E2,False,not supported,MCAR/0.3:not supported;MCAR/0.5:not supported;MAR/0.3:not supported;MAR/0.5:not supported;MNAR/0.3:not supported;MNAR/0.5:not supported
+tabcausal_base_tier_ci,pc,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+tabcausal_base_tier_ci,pc,E2,False,not supported,MCAR/0.3:not supported;MCAR/0.5:not supported;MAR/0.3:not supported;MAR/0.5:not supported;MNAR/0.3:not supported;MNAR/0.5:not supported
+tabcausal_base_tier_ci,fci,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+tabcausal_base_tier_ci,fci,E2,False,not supported,MCAR/0.3:not supported;MCAR/0.5:not supported;MAR/0.3:not supported;MAR/0.5:not supported;MNAR/0.3:not supported;MNAR/0.5:not supported
+tabcausal_base_tier_ci,ges,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+tabcausal_base_tier_ci,ges,E2,False,not supported,MCAR/0.3:not supported;MCAR/0.5:not supported;MAR/0.3:not supported;MAR/0.5:not supported;MNAR/0.3:not supported;MNAR/0.5:not supported
+mvpc,dag_gnn,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+mvpc,dag_gnn,E2,False,supported,MCAR/0.3:supported;MCAR/0.5:supported;MAR/0.3:supported;MAR/0.5:supported;MNAR/0.3:supported;MNAR/0.5:supported
+mvpc,notears_mlp,E1,False,not supported,MCAR/0.3:not supported;MCAR/0.5:not supported;MAR/0.3:not supported;MAR/0.5:not supported;MNAR/0.3:not supported;MNAR/0.5:not supported
+mvpc,notears_mlp,E2,False,supported,MCAR/0.3:supported;MCAR/0.5:supported;MAR/0.3:supported;MAR/0.5:supported;MNAR/0.3:supported;MNAR/0.5:supported
+mvpc,pc,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+mvpc,pc,E2,False,mixed,MCAR/0.3:supported;MCAR/0.5:not supported;MAR/0.3:supported;MAR/0.5:not supported;MNAR/0.3:supported;MNAR/0.5:not supported
+mvpc,fci,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+mvpc,fci,E2,False,mixed,MCAR/0.3:supported;MCAR/0.5:not supported;MAR/0.3:supported;MAR/0.5:not supported;MNAR/0.3:supported;MNAR/0.5:not supported
+mvpc,ges,E1,False,not testable,MCAR/0.3:not testable;MCAR/0.5:not testable;MAR/0.3:not testable;MAR/0.5:not testable;MNAR/0.3:not testable;MNAR/0.5:not testable
+mvpc,ges,E2,False,mixed,MCAR/0.3:supported;MCAR/0.5:partially supported;MAR/0.3:supported;MAR/0.5:partially supported;MNAR/0.3:supported;MNAR/0.5:not supported
